@@ -4,9 +4,9 @@ What a review of a pull request checks before it is approved. The guidelines are
 
 ## Procedure
 
-- **The reviewer agent:** a Claude Code session runs the reviewer agent on every branch before it opens the pull request, for example by asking Claude Code to "run the pr-reviewer agent on branch <name>". It reads the change and reports findings without changing anything; that is an instruction, not a technical restriction. It runs on Claude Fable (`model: fable`, an alias that follows the current version), usually a different model from the one that wrote the change; if the author used the same model, say so in the pull request.
+- **The reviewer agent:** a Claude Code session runs the reviewer agent on every branch before it opens the pull request, for example by asking Claude Code to "run the pr-reviewer agent on branch <name>". It reads the change and reports findings; a hook (`.claude/hooks/readonly-bash.sh`, which needs `jq`) allows it only commands that read. It runs on Claude Fable (`model: fable`, an alias that follows the current version), usually a different model from the one that wrote the change; if the author used the same model, say so in the pull request.
 - **The author fixes what holds up** before opening the pull request, and answers the rest.
-- **The review is posted** as the first comment on the pull request, once it is opened. The comment starts with a status line: either all findings were handled before opening, or which are still open. Then comes the reviewer's report, unchanged, except that anything it quotes that may not be in the repository (see the confidentiality rules below) is replaced with a description, for example "a real project name". Under each finding, a line says how it was handled: fixed in which commit, answered, or left and why. A review without findings is posted too. The description gets one line: who reviewed, on which model, and that the report is in the comments. A later review, after larger changes, is posted as a new comment.
+- **The review is posted** as the first comment on the pull request, once it is opened. The comment starts with a status line that counts the findings and how they were handled, for example *7 findings (2 must fix, 4 should fix, 1 for a maintainer): 6 fixed, 1 answered; no decision open*, or says which decisions are open. Then comes the reviewer's report, unchanged, except that anything it quotes that may not be in the repository (see the confidentiality rules below) is replaced with a description, for example "a real project name". Under each finding, a line says how it was handled: fixed in which commit, answered, or left and why. A review without findings is posted too. The description gets one line: who reviewed, on which model, and that the report is in the comments. A later review, after larger changes, is posted as a new comment.
 - **Posting is part of opening the pull request:** a Claude Code session asked to open one also posts the review (`gh pr comment <number> --body-file <file>`). Without access, it gives the author the text to paste.
 - **Without Claude Code,** check your own pull request against these guidelines and ask the maintainer to run the reviewer agent and post its report before approving it.
 - The review is advisory: CI (`lint-and-test`, required on `develop`) is the required check, and the maintainer approves. Claude Code sessions always run the agent (`CLAUDE.md`).
@@ -14,11 +14,14 @@ What a review of a pull request checks before it is approved. The guidelines are
 ## How to review
 
 - **Read the diff and the files around it,** not only the description. Check every claim against the change: a finding you haven't verified is a question, not a finding.
-- **Report what is wrong or missing,** each finding with its file and line, what is wrong, why it matters (a concrete case where it goes wrong), and a fix where one is clear.
+- **Report what is wrong or missing, briefly.** A finding is at most three lines: file and line, what is wrong, the fix. Add why it matters only when it is not obvious, in one sentence.
+- **Read in full where a change needs context,** for example the whole asset when a step changes.
 - **Rank the findings:**
   - **must fix:** a bug, a broken rule below, a missing piece the pull request needs;
   - **should fix:** a real problem, but not blocking;
-  - **question:** something to clarify.
+  - **for a maintainer:** a question to clarify, or a choice that the requirements and decisions don't settle, with the options.
+- **At most ten findings.** If more qualify, give the ten most serious and end with "N further minor findings, on request". Merge findings with one cause.
+- **No praise, no summary of the change.** A typical report is under 300 words; a clean one is two lines.
 - **Leave out taste.** Wording and style only count where a rule below says so.
 - **"No findings" is a valid result.** Don't pad the review.
 
