@@ -16,7 +16,8 @@ esac
 
 # The shell removes quotes and backslashes and splits on tabs before git sees the
 # arguments, so the checks below look at a copy without them ("--out\put" is --output).
-plain=$(printf '%s' "$cmd" | tr -d "\"'\\" | tr '\t' ' ')
+plain=${cmd//[\"\'\\]/}
+plain=${plain//$'\t'/ }
 
 # Options that write files or run other programs, also abbreviated (git accepts
 # unique prefixes such as --out, --ext, --textc).
