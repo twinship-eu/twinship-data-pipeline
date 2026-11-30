@@ -27,6 +27,11 @@ case "$cmd" in
     done ;;
 esac
 
+# gh: --web opens a browser, --watch waits without end.
+case "$cmd" in
+  "gh "*" --web"*|"gh "*" -w"|"gh "*" -w "*|"gh "*" --watch"*) block "gh --web and --watch are not allowed" ;;
+esac
+
 # Only these commands.
 case "$cmd" in
   "git status"|"git status "*|"git diff"|"git diff "*|"git log"|"git log "*|"git show "*|"git grep "*|"git ls-tree "*|"git merge-base "*|"git rev-parse "*) exit 0 ;;
