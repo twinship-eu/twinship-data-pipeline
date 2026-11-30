@@ -17,6 +17,16 @@ case "$cmd" in
   *" --output"*|*" --ext-diff"*|*" --textconv"*|*" --open-files-in-pager"*|*" --exec"*|*" -O"*) block "this option can write files or run programs" ;;
 esac
 
+# git grep runs a program for -O and --open-files-in-pager, also when bundled
+# (-lO) or abbreviated (--open-f).
+case "$cmd" in
+  "git grep "*)
+    set -f
+    for arg in $cmd; do
+      case "$arg" in --op*|-[!-]*O*) block "git grep -O and --open-files-in-pager can run programs" ;; esac
+    done ;;
+esac
+
 # Only these commands.
 case "$cmd" in
   "git status"|"git status "*|"git diff"|"git diff "*|"git log"|"git log "*|"git show "*|"git grep "*|"git ls-tree "*|"git merge-base "*|"git rev-parse "*) exit 0 ;;
