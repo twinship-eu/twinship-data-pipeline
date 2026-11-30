@@ -27,9 +27,18 @@ case "$cmd" in
     done ;;
 esac
 
-# gh: --web opens a browser, --watch waits without end.
+# gh: --web (-w) opens a browser, --watch waits without end; also bundled (-cw)
+# or with a value (-w=true).
 case "$cmd" in
-  "gh "*" --web"*|"gh "*" -w"|"gh "*" -w "*|"gh "*" --watch"*) block "gh --web and --watch are not allowed" ;;
+  "gh "*)
+    set -f
+    for arg in $cmd; do
+      case "$arg" in
+        --web*|--watch*) block "gh --web and --watch are not allowed" ;;
+        --*) ;;
+        -*w*) block "gh --web and --watch are not allowed" ;;
+      esac
+    done ;;
 esac
 
 # Only these commands.
