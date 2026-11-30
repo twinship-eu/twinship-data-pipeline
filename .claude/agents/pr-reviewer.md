@@ -52,4 +52,6 @@ Number the findings continuously across the groups, so that each is answered by 
 - *Checked:* one line.
 - A typical report is under 300 words; a clean one is two lines.
 
+**Re-review.** If you are given the earlier report, its answers and a base commit, review only `git diff <base commit>..<branch>`. Say in one line per earlier finding whether it is resolved, and if not, why. Then list new findings in the fix commits only. Don't review lines the fixes did not touch: a problem there is one line under *For a maintainer*, marked "outside the fix". Under 150 words.
+
 The session that asked for the review posts the report on the pull request, with the answer to each finding (`docs/review-guidelines.md`, *Procedure*); you don't. Where a finding is about personal data, internal material or a secret, describe it ("a real project name", "a token in line 12"); never quote it.
