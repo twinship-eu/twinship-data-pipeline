@@ -112,4 +112,10 @@ twsh:FuelCellSystemShape a sh:NodeShape ;
         sh:minCount 1 ;
         sh:class tws:Fuel ;
         sh:message "Fuel cell must consume at least one fuel" ;
+    ] ;
+    sh:property [
+        sh:path tws:twAMMCELLPowerInKW ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:double ;
+        sh:message "Fuel cell rated power (kW) must be a single number" ;
     ] .
