@@ -74,7 +74,7 @@ Hand-written RDF with the vessel's operational modes, which the spreadsheet does
 - `owl:AllDifferent` statements declaring the individuals in each group distinct.
 - Names such as *Manoeuvring in port*, *Design draft* or *Bow trim* in `skos:altLabel`; `rdfs:comment` holds explanations.
 
-**The values come from the vessel's designers** (November 2026, confirmed 2026-11-27):
+**The values come from the vessel's designers** (November 2026, confirmed 2026-11-27): kW ranges, reference drafts and speeds, bow trim and the speed range. The bounds between modes and bins, halfway between reference values, are derived here:
 
 | Mode | Condition | Power per genset (kW) |
 | --- | --- | --- |

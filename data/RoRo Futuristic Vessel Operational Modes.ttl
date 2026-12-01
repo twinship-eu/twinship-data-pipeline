@@ -4,7 +4,10 @@
 # are vessel- and engine-specific, so they are instance data rather than
 # shared individuals in the ontology's operational-modes module.
 #
-# Values from the vessel's designers (November 2026; confirmed 2026-11-27):
+# Values from the vessel's designers (November 2026, confirmed 2026-11-27):
+# kW ranges, reference drafts and speeds, bow trim and the speed range. The
+# bounds between modes and bins (halfway between reference values) are
+# derived here, not given by the designers:
 # - Engine modes: kW ranges per genset and mode. The 15 % sea margin is
 #   included in the upper bounds, so the lower-bound variation is 0 kW. In
 #   port the vessel is on shore power with both gensets off. Mode 1
