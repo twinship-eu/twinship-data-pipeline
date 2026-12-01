@@ -29,13 +29,11 @@ esac
 # Only a command that is a plain `git commit` can be let through below.
 case "$cmd" in "git commit"|"git commit "*) ;; *) exit 0 ;; esac
 
-# Only these shapes are let through: -m "text" (no $, backtick or backslash),
-# -F <file> (a relative path in the repository: no leading dot or slash, no ..),
-# -q. Everything else (-a, --amend, --no-verify, --author, chaining, heredocs,
-# substitution) goes to the normal permission flow.
-re='^git commit( (-m "[^"$`\\]*"|-F [A-Za-z0-9_][A-Za-z0-9_./-]*|-q|--quiet))+$'
+# Only these shapes are let through: -m "text" (no $, backtick or backslash)
+# and -q. Everything else (-F, -a, --amend, --no-verify, --author, chaining,
+# heredocs, substitution) goes to the normal permission flow.
+re='^git commit( (-m "[^"$`\\]*"|-q|--quiet))+$'
 [[ "$cmd" =~ $re ]] || exit 0
-case "$cmd" in *" -F "*..*|*" -F "*/.*) exit 0 ;; esac
 
 # Everything changed in the tree is staged: no unstaged edits that are not ours.
 [ -z "$(git -C "$cwd" diff --name-only)" ] || exit 0
@@ -44,10 +42,16 @@ case "$cmd" in *" -F "*..*|*" -F "*/.*) exit 0 ;; esac
 # Deletions, and renames (shown as a deletion plus an addition), need a person.
 [ -z "$(git -C "$cwd" diff --cached --no-renames --diff-filter=D --name-only)" ] || exit 0
 
-# Protected paths need a person: built-in list plus the repository's own file.
 top=$(git -C "$cwd" rev-parse --show-toplevel)
+# A staged file that .gitignore excludes was force-added: it needs a person.
+if git -C "$top" diff --cached --no-renames --name-only -z | git -C "$top" check-ignore --no-index -q -z --stdin; then
+  exit 0
+fi
+
+# Protected paths need a person: built-in list plus the repository's own file.
 patterns=(
   '.claude/*' '.github/*' '.gitlab/*' '.gitlab-ci.yml' 'CODEOWNERS'
+  '.gitignore' '*/.gitignore' '.pre-commit-config.yaml'
   '.env*' '*/.env*' 'Dockerfile*' '*/Dockerfile*'
   'package-lock.json' '*/package-lock.json' 'uv.lock' '*/uv.lock' 'poetry.lock' 'yarn.lock' 'pnpm-lock.yaml'
 )
@@ -57,16 +61,6 @@ if [ -f "$top/.claude/commit-guard-protected.txt" ]; then
   done < "$top/.claude/commit-guard-protected.txt"
 fi
 set -f
-# A message file (-F) must not be a protected path: its text would go into the commit.
-read -ra words <<< "$cmd"
-for ((i = 0; i < ${#words[@]}; i++)); do
-  if [ "${words[i]}" = "-F" ]; then
-    for p in "${patterns[@]}"; do
-      # shellcheck disable=SC2254
-      case "${words[i+1]:-}" in $p) exit 0 ;; esac
-    done
-  fi
-done
 # Names separated by NUL bytes, so that git doesn't quote unusual characters
 # and every name is matched as it is.
 while IFS= read -r -d '' f; do
@@ -76,4 +70,4 @@ while IFS= read -r -d '' f; do
   done
 done < <(git -C "$cwd" diff --cached --no-renames --name-only -z)
 
-decide allow "Small commit on a work branch: everything staged, no protected paths, no deletions."
+decide allow "Commit on a work branch passes the mechanical checks: everything staged, nothing ignored, no protected paths, no deletions. Its size and scope are the agent's duty."

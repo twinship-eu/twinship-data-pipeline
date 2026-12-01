@@ -20,3 +20,7 @@ docker-compose.yml
 # Licences
 LICENSE*
 LICENSES/*
+# The checks' own code, and data that must stay public-only
+tests/test_commit_guard.*
+tests/test_review_hook.py
+data/*

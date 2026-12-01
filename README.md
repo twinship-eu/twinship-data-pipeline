@@ -177,7 +177,7 @@ uv run pre-commit install      # set up git hooks (auto-formats code on commit)
 
 ### Checks
 
-Run the fast checks always, and the others for what you changed, before opening a pull request. List in its description what you ran yourself. CI (`lint-and-test`) repeats the first row on every pull request: read its result before merging.
+Run the fast checks always, and the others for what you changed, before opening a pull request. List in its description what you ran yourself. CI (`lint-and-test`) repeats the first row on every pull request, and the full `pytest` unless only documentation changed: read its result before merging.
 
 | You changed | Run |
 | --- | --- |
@@ -189,7 +189,7 @@ Run the fast checks always, and the others for what you changed, before opening 
 
 ### Commits by agents
 
-Commits are authored by the person running the session; the agent is a co-author in the trailer. On a work branch an agent may make a small, plain `git commit` without asking, under the conditions in `CLAUDE.md` (*Rules*); a hook (`.claude/hooks/commit-guard.sh`) lets exactly those through and leaves the rest to a person. Push and merge always need a person's approval.
+Commits are authored by the person running the session; the agent is a co-author in the trailer. On a work branch an agent may make a small, plain `git commit` without asking, under the conditions in `CLAUDE.md` (*Rules*); a hook (`.claude/hooks/commit-guard.sh`) checks the mechanical ones (everything staged, no ignored file, no protected path, no deletion) and leaves the rest to a person; its refusal on `develop` and `main` is best effort. Push and merge always need a person's approval.
 
 ### Review
 

@@ -33,7 +33,14 @@ reset() { git -C "$T" reset -q --hard; git -C "$T" clean -qfd -e .claude; }
 git -C "$T" checkout -q -b docs/x
 echo 1 >> "$T/docs/d.md"; git -C "$T" add docs/d.md
 expect "plain commit on a work branch"       allow 'git commit -m "docs: update d"'
-expect "-F file"                              allow 'git commit -F msg.txt'
+expect "-F file"                              none  'git commit -F msg.txt'
+printf 'secret/*\n' > "$T/.gitignore"; mkdir -p "$T/secret"; echo s > "$T/secret/s.txt"
+git -C "$T" add .gitignore; git -C "$T" commit -qm ignore; echo 2 >> "$T/docs/d.md"; git -C "$T" add docs/d.md; git -C "$T" add -f secret/s.txt
+expect "force-added ignored file"             none  'git commit -m "docs: d"'
+git -C "$T" reset -q secret/s.txt; rm -rf "$T/secret"
+echo x >> "$T/.gitignore"; git -C "$T" add .gitignore
+expect ".gitignore is protected"              none  'git commit -m "chore: ignore"'
+git -C "$T" reset -q .gitignore; git -C "$T" checkout -q -- .gitignore
 expect "amend"                                none  'git commit --amend -m "x"'
 expect "-a"                                   none  'git commit -a -m "x"'
 expect "--no-verify"                          none  'git commit --no-verify -m "x"'
