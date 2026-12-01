@@ -44,9 +44,10 @@ re='^git commit( (-m "[^"$`\\]*"|-q|--quiet))+$'
 
 top=$(git -C "$cwd" rev-parse --show-toplevel)
 # A staged file that .gitignore excludes was force-added: it needs a person.
-if git -C "$top" diff --cached --no-renames --name-only -z | git -C "$top" check-ignore --no-index -q -z --stdin; then
-  exit 0
-fi
+# check-ignore exits 0 when a path is ignored, 1 when none is, and higher on an
+# error: anything but 1 needs a person.
+git -C "$top" diff --cached --no-renames --name-only -z | git -C "$top" check-ignore --no-index -q -z --stdin
+[ "$?" -eq 1 ] || exit 0
 
 # Protected paths need a person: built-in list plus the repository's own file.
 patterns=(

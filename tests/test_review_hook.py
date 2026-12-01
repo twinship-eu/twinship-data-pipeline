@@ -36,7 +36,7 @@ def test_bash_and_jq_are_available_in_ci() -> None:
 
 
 BLOCKED: list[str] = [
-    "git log\rrm x",
+    "git log x\rrm x",
     'git diff "--output=/tmp/x"',
     "git diff '--output=/tmp/x'",
     "git diff --o\\utput=/tmp/x",

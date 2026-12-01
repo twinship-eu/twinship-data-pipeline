@@ -177,7 +177,7 @@ uv run pre-commit install      # set up git hooks (auto-formats code on commit)
 
 ### Checks
 
-Run the fast checks always, and the others for what you changed, before opening a pull request. List in its description what you ran yourself. CI (`lint-and-test`) repeats the first row on every pull request, and the full `pytest` unless only documentation changed: read its result before merging.
+Run the fast checks always, and the others for what you changed, before opening a pull request. List in its description what you ran yourself. CI (`lint-and-test`) runs ruff on every pull request, and the full `pytest` unless only documentation changed: read its result before merging.
 
 | You changed | Run |
 | --- | --- |

@@ -11,7 +11,7 @@ cmd=$(jq -r '.tool_input.command // empty') || block "the command could not be r
 # line breaks, inside quotes too: refused everywhere, so nothing has to be parsed.
 # Parentheses too: in zsh, =(cmd) and glob qualifiers such as *(e:...:) run programs.
 case "$cmd" in
-  *';'*|*'&'*|*'|'*|*'<'*|*'>'*|*'`'*|*'$'*|*'\'*|*'{'*|*'}'*|*'('*|*')'*|*$'\t'*|*$'\n'*) block "chaining, pipes, redirection, substitution, expansion, parentheses, escapes, tabs and line breaks are not allowed, inside quotes too" ;;
+  *';'*|*'&'*|*'|'*|*'<'*|*'>'*|*'`'*|*'$'*|*'\'*|*'{'*|*'}'*|*'('*|*')'*|*$'\t'*|*$'\n'*|*$'\r'*) block "chaining, pipes, redirection, substitution, expansion, parentheses, escapes, tabs, line breaks and carriage returns are not allowed, inside quotes too" ;;
 esac
 
 # The options are checked word by word on the command without its quotes, so
