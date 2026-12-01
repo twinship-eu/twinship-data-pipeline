@@ -45,7 +45,7 @@ The `lint-and-test` workflow runs `ruff check`, `ruff format --check` and `pytes
 
 - The checks for what changed were run, and are listed in the description.
 - `README.md`, `CLAUDE.md` and `docs/` match the change: commands, assets, environment variables, the GraphDB layout.
-- The pull request targets `develop` (or `main` for a release), from a short-lived branch. A release bumps the version in `pyproject.toml`, `pipeline_version` (`dagster_pipeline/assets/harmonisation.py`) and `uv.lock` (`uv lock`; CI's `uv sync --frozen` doesn't notice a stale lock).
+- The pull request targets `develop` (or `main` for a release), from a short-lived branch. A release's version bump goes into `develop` by its own PR before the release PR: `pyproject.toml`, `pipeline_version` (`dagster_pipeline/assets/harmonisation.py`) and `uv.lock` (`uv lock`; CI's `uv sync --frozen` doesn't notice a stale lock). Nothing is committed on `main`; the tag is set there after merging.
 
 ### 3. The ontology copy
 
