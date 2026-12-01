@@ -193,7 +193,7 @@ Commits are authored by the person running the session; the agent is a co-author
 
 ### Review
 
-Every branch is reviewed against [docs/review-guidelines.md](docs/review-guidelines.md) before its pull request into `develop` is opened; with Claude Code, by the reviewer agent in `.claude/agents/pr-reviewer.md`, which a hook keeps read-only (it needs `jq`). The report is posted as the pull request's first comment, with how each finding was handled (*Procedure* in the guidelines). CI (`lint-and-test`, required on `develop`) stays the required check.
+Every branch is reviewed against [docs/review-guidelines.md](docs/review-guidelines.md) before its pull request into `develop` is opened; with Claude Code, by the reviewer agent in `.claude/agents/pr-reviewer.md`, which a hook keeps read-only (it needs `jq`). The report is posted as the pull request's first comment, with how each finding was handled (*Procedure* in the guidelines). CI (`lint-and-test`, required on `develop` and `main`) stays the required check.
 
 ### Ontology version
 

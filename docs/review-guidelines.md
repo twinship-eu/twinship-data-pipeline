@@ -9,7 +9,7 @@ What a review of a pull request checks before it is approved. The guidelines are
 - **The review is posted** as the first comment on the pull request, once it is opened. The comment starts with a status line that counts the findings and how they were handled, for example *7 findings (2 must fix, 4 should fix, 1 for a maintainer): 6 fixed, 1 answered; no decision open*, or says which decisions are open. Then comes the reviewer's report, unchanged, except that anything it quotes that may not be in the repository (see the confidentiality rules below) is replaced with a description, for example "a real project name". Under each finding, a line says how it was handled: fixed in which commit, answered, or left and why. A review without findings is posted too. The description gets one line: who reviewed, on which model, and that the report is in the comments. A re-review is a new comment, by delta and once: only when a fix resolves a must fix or changes logic, a script or the hook (the author's session checks other fixes against the diff); the agent gets the earlier report, the answers and the commit the earlier review read, and reports one line per earlier finding and new findings in the fix commits only. A third round only if the second finds a must fix, and a maintainer decides.
 - **Posting is part of opening the pull request:** a Claude Code session asked to open one also posts the review (`gh pr comment <number> --body-file <file>`). Without access, it gives the author the text to paste.
 - **Without Claude Code,** check your own pull request against these guidelines and ask the maintainer to run the reviewer agent and post its report before approving it.
-- The review is advisory: CI (`lint-and-test`, required on `develop`) is the required check, and the maintainer approves. Claude Code sessions always run the agent (`CLAUDE.md`).
+- The review is advisory: CI (`lint-and-test`, required on `develop` and `main`) is the required check, and the maintainer approves. Claude Code sessions always run the agent (`CLAUDE.md`).
 
 ## How to review
 
@@ -45,7 +45,7 @@ The `lint-and-test` workflow runs `ruff check`, `ruff format --check` and `pytes
 
 - The checks for what changed were run, and are listed in the description.
 - `README.md`, `CLAUDE.md` and `docs/` match the change: commands, assets, environment variables, the GraphDB layout.
-- The pull request targets `develop` (or `main` for a release), from a short-lived branch. A release bumps the version in `pyproject.toml`, `pipeline_version` (`dagster_pipeline/assets/harmonisation.py`) and `uv.lock` (`uv lock`; CI's `uv sync --frozen` doesn't notice a stale lock).
+- The pull request targets `develop` (or `main` for a release), from a short-lived branch. A release's version bump goes into `develop` by its own PR before the release PR: `pyproject.toml`, `pipeline_version` (`dagster_pipeline/assets/harmonisation.py`) and `uv.lock` (`uv lock`; CI's `uv sync --frozen` doesn't notice a stale lock). Nothing is committed on `main` and `main` is not merged back; the tag is set there after merging.
 
 ### 3. The ontology copy
 
