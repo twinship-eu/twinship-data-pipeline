@@ -7,31 +7,32 @@ command -v jq >/dev/null 2>&1 || block "jq is not installed, so the command cann
 cmd=$(jq -r '.tool_input.command // empty') || block "the command could not be read"
 [ -n "$cmd" ] || block "no command to check"
 
-# No chaining, pipes, redirection, substitution, variables, braces, parentheses or line
-# breaks: braces can build an option ({--output=x,HEAD}), and zsh runs commands from
-# =(...) and glob qualifiers *(e:...:).
+# No chaining, pipes, redirection, substitution, expansion, escapes, tabs or
+# line breaks, inside quotes too: refused everywhere, so nothing has to be parsed.
+# Parentheses too: in zsh, =(cmd) and glob qualifiers such as *(e:...:) run programs.
 case "$cmd" in
-  *';'*|*'&'*|*'|'*|*'<'*|*'>'*|*'`'*|*'$'*|*'{'*|*'}'*|*'('*|*')'*|*$'\n'*|*$'\r'*) block "chaining, pipes, redirection, substitution, variables, braces, parentheses and line breaks are not allowed" ;;
+  *';'*|*'&'*|*'|'*|*'<'*|*'>'*|*'`'*|*'$'*|*'\'*|*'{'*|*'}'*|*'('*|*')'*|*$'\t'*|*$'\n'*) block "chaining, pipes, redirection, substitution, expansion, parentheses, escapes, tabs and line breaks are not allowed, inside quotes too" ;;
 esac
 
-# The shell removes quotes and backslashes and splits on tabs before git sees the
-# arguments, so the checks below look at a copy without them ("--out\put" is --output).
-plain=${cmd//[\"\'\\]/}
-plain=${plain//$'\t'/ }
+# The options are checked word by word on the command without its quotes, so
+# that a quoted option ("--output=f") is seen as the option it is.
+plain=$(printf '%s' "$cmd" | tr -d '"'"'")
+set -f
 
-# Options that write files or run other programs, also abbreviated (git accepts
-# unique prefixes such as --out, --ext, --textc).
-case "$plain" in
-  *" --out"*|*" --ext"*|*" --textc"*|*" --open"*|*" --exec"*|*" -O"*) block "this option can write files or run programs" ;;
-esac
+# Options that write files or run other programs, also abbreviated as git
+# accepts (--ext, --textc, --out).
+for arg in $plain; do
+  case "$arg" in
+    --out*|--ext*|--textc*|--open-f*|--exec*) block "this option can write files or run programs" ;;
+  esac
+done
 
 # git grep runs a program for -O and --open-files-in-pager, also when bundled
-# (-lO) or abbreviated (--open-f).
+# (-lO) or abbreviated (--op).
 case "$plain" in
   "git grep "*)
-    set -f
     for arg in $plain; do
-      case "$arg" in --op*|-[!-]*O*) block "git grep -O and --open-files-in-pager can run programs" ;; esac
+      case "$arg" in --op*|-O*|-[!-]*O*) block "git grep -O and --open-files-in-pager can run programs" ;; esac
     done ;;
 esac
 
@@ -39,7 +40,6 @@ esac
 # or with a value (-w=true).
 case "$plain" in
   "gh "*)
-    set -f
     for arg in $plain; do
       case "$arg" in
         --web*|--watch*) block "gh --web and --watch are not allowed" ;;
@@ -50,7 +50,7 @@ case "$plain" in
 esac
 
 # Only these commands.
-case "$plain" in
+case "$cmd" in
   "git status"|"git status "*|"git diff"|"git diff "*|"git log"|"git log "*|"git show "*|"git grep "*|"git ls-tree "*|"git merge-base "*|"git rev-parse "*) exit 0 ;;
   "git fetch origin") exit 0 ;;
   "gh pr view "*|"gh pr diff "*|"gh pr checks "*|"gh issue view "*) exit 0 ;;

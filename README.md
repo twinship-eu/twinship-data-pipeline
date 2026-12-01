@@ -175,6 +175,22 @@ uv sync                        # install all dependencies
 uv run pre-commit install      # set up git hooks (auto-formats code on commit)
 ```
 
+### Checks
+
+Run the fast checks always, and the others for what you changed, before opening a pull request. List in its description what you ran yourself. CI (`lint-and-test`) repeats the first row on every pull request: read its result before merging.
+
+| You changed | Run |
+| --- | --- |
+| **Always** | `uv run ruff check .`, `uv run ruff format --check .` and `uv run pytest` |
+| Licensing, new files or folders | `uvx --from 'reuse[charset-normalizer]' reuse lint` (not in CI) |
+| The ontology copy (`ontology/`, `shacl/twinship/`) | `scripts/sync_ontology.sh <tag>`, then `uv run pytest tests/test_ontology_copy.py` and a run of the futuristic vessel through SHACL |
+| Assets, harmonisation, `shacl/pipeline/` | `uv run pytest`; with Docker, a run of the stack for the futuristic vessel (`docker compose up -d --build`) |
+| The reviewer agent, its hook or the commit guard (`.claude/`) | `uv run pytest tests/test_review_hook.py tests/test_commit_guard.py` (part of `pytest`; they need `jq`) |
+
+### Commits by agents
+
+Commits are authored by the person running the session; the agent is a co-author in the trailer. On a work branch an agent may make a small, plain `git commit` without asking, under the conditions in `CLAUDE.md` (*Rules*); a hook (`.claude/hooks/commit-guard.sh`) lets exactly those through and leaves the rest to a person. Push and merge always need a person's approval.
+
 ### Review
 
 Every branch is reviewed against [docs/review-guidelines.md](docs/review-guidelines.md) before its pull request into `develop` is opened; with Claude Code, by the reviewer agent in `.claude/agents/pr-reviewer.md`, which a hook keeps read-only (it needs `jq`). The report is posted as the pull request's first comment, with how each finding was handled (*Procedure* in the guidelines). CI (`lint-and-test`, required on `develop`) stays the required check.

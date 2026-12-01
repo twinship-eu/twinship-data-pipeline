@@ -1,0 +1,22 @@
+# Paths a person commits, not an agent (see CLAUDE.md, Rules).
+# The rules and what the checks run
+CLAUDE.md
+docs/review-guidelines.md
+pyproject.toml
+uv.lock
+REUSE.toml
+# The synced ontology copy, and the script and checksums that guard it
+ontology/*
+shacl/twinship/*
+scripts/sync_ontology.sh
+tests/test_ontology_copy.py
+# Deployment and realm configuration
+argo/*
+k8s/*
+keycloak/*
+graphdb/*
+Dockerfile*
+docker-compose.yml
+# Licences
+LICENSE*
+LICENSES/*
