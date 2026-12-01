@@ -74,7 +74,7 @@ Hand-written RDF with the vessel's operational modes, which the spreadsheet does
 - `owl:AllDifferent` statements declaring the individuals in each group distinct.
 - Names such as *Manoeuvring in port*, *Design draft* or *Bow trim* in `skos:altLabel`; `rdfs:comment` holds explanations.
 
-**The values are provisional** (November 2026, from the vessel's designers):
+**The values come from the vessel's designers** (November 2026, confirmed 2026-11-27):
 
 | Mode | Condition | Power per genset (kW) |
 | --- | --- | --- |
@@ -84,7 +84,7 @@ Hand-written RDF with the vessel's operational modes, which the spreadsheet does
 | 4 | Design speed, 18 kn | 5200–5800 |
 
 - The 15 % sea margin is included in the upper bounds, so the lower-bound variation is 0 kW. In port the vessel is on shore power with both gensets off. Mode 1 overlaps modes 2 and 3 on purpose: manoeuvring can need 3500 kW at 0 kn, so it is identified from the situation (in port, thrusters in use), not from load.
-- Draft modes have reference drafts of 6.5, 6.75 (design) and 7.3 m (`twDraftModeReferenceDraftInM`), with provisional boundaries at 6.625 and 7.025 m (`twDraftModeLowerBoundInM`, `twDraftModeUpperBoundInM`); the shallowest and deepest modes are open-ended.
+- Draft modes have reference drafts of 6.5, 6.75 (design) and 7.3 m (`twDraftModeReferenceDraftInM`), with boundaries halfway between them, at 6.625 and 7.025 m (`twDraftModeLowerBoundInM`, `twDraftModeUpperBoundInM`); the shallowest and deepest modes are open-ended.
 - Trim modes: even keel at design draft is the default; bow trim applies only where a trim study shows it is more efficient. In `twTrimInM` (aft minus forward draft, positive by the stern), the boundary lies halfway between even keel and the smallest bow trim the designers gave (0.1 m), at −0.05 m: *Bow trim* covers everything below it and *Even keel* everything from it upwards, so stern trim counts as even keel. The designers gave no stern-trim mode.
 - Engine speed bins don't apply: the propellers are driven by electric motors. Vessel speed bins are used instead, with reference speeds 6, 14, 15 and 18 kn (`twSpeedValueInKnots`) and propeller speeds 60, 85 and 92 rpm (`twSpeedBinPropellerSpeedInRevPerMin`); the 18 kn bin's 111–115 rpm range is in its comment. Their bounds are 0–10, 10–14.5, 14.5–16.5 and 16.5–18.5 kn (lower bound inclusive, upper exclusive): the inner bounds lie halfway between the reference speeds, and 0 and 18.5 kn are the ends of the vessel's speed range given by the designers.
 
@@ -113,7 +113,7 @@ The pipeline loads everything into the repository `futuristic-vessel`, in three 
 | Named graph | Content | Written by |
 | --- | --- | --- |
 | `https://twin-ship.eu/graphs/futuristic-vessel/ontology` | The TwinShip ontology | `graphdb_upload` |
-| `https://twin-ship.eu/graphs/futuristic-vessel/components` | The vessel and its components, and the operational modes (provisional) | `graphdb_upload` |
+| `https://twin-ship.eu/graphs/futuristic-vessel/components` | The vessel and its components, and the operational modes | `graphdb_upload` |
 | `https://twin-ship.eu/graphs/futuristic-vessel/voyages` | Voyages, legs, waypoints, ports and weather | `futuristic_voyage_upload` |
 
 Individuals have IRIs under `https://twin-ship.eu/individuals/futuristic-vessel/`. The vessel is `…/FV-RR-1`, and voyage individuals are named `Voyage-0001`, `Voyage-0001-Leg01`, `Voyage-0001-WP01`, `Voyage-0001-Leg01-Wind` and so on, and `Port-NLRTM`, `Port-GBIMM`.
