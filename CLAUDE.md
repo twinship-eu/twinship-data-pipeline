@@ -20,7 +20,7 @@ docker compose up -d --build              # full stack: Keycloak, GraphDB, Postg
 scripts/sync_ontology.sh <tag>            # update ontology/ and shacl/twinship/ from a twinship-ontology release
 ```
 
-CI (`.github/workflows/ci.yml`) runs ruff, ruff format and pytest on PRs to `develop` and `main`. A second workflow, `.github/workflows/secret-scan.yml` (job `gitleaks`), scans the commits of each pull request into `develop` for secrets; it is advisory, not a required check.
+CI (`.github/workflows/ci.yml`) runs ruff, ruff format and pytest on PRs to `develop` and `main`. A PR that changes only documentation runs ruff and the hook tests; the job still runs, so it can be required. A second workflow, `.github/workflows/secret-scan.yml` (job `gitleaks`), scans the commits of each pull request into `develop` for secrets; it is advisory, not a required check.
 
 ## Architecture
 
@@ -36,7 +36,9 @@ CI (`.github/workflows/ci.yml`) runs ruff, ruff format and pytest on PRs to `dev
 - **Confidential data never goes into the repository.** `data/` holds only the public futuristic vessel data. Other vessel input is read from `TWINSHIP_VESSEL_DATA_DIR` (set in `.env`, defaults to `data/`). Do not name other vessels or operators in new code, docs, commit messages or PR descriptions.
 - Unknown values are omitted (no triple), never written as `-1`. The source spreadsheets use `-1` for unknown; `clean_value` maps it to `None`.
 - No credentials in tracked files: secrets come from `.env` (template `.env.example`); Keycloak users are defined in `keycloak/twinship-realm.json.template`.
-- Branches: work on a branch from `develop` and open PRs into `develop`. `main` only receives release PRs from `develop` (merge commit, not squash), approved by the maintainer.
+- Branches: work on a branch from `develop` (`feature/`, `fix/`, `docs/`, `refactor/` or `chore/`) and open PRs into `develop`. `main` only receives release PRs from `develop` (merge commit, not squash), approved by the maintainer.
+- **Never push or merge without explicit approval from a person,** given for that specific change, and never commit on `develop` or `main`. On a work branch an agent may make a plain `git commit` without asking when the commit is small and within the task, stages only its own files, leaves the rest of the working tree alone, touches no protected path and deletes nothing. Protected: CI, hooks, agent configuration, dependencies, secrets, and the paths in `.claude/commit-guard-protected.txt` (the rules, the ontology copy and its sync, deployment and realm configuration, licence files, the checks' own tests, `data/`). A hook (`.claude/hooks/commit-guard.sh`, needs `jq`) checks the mechanical conditions (everything staged, no ignored file, no protected path, no deletion) and leaves anything else (`-a`, `-F`, `--amend`, `--no-verify`, a heredoc message) to a person; whether a commit is small and within the task stays the agent's duty. Its refusal on `develop` and `main` is best effort: it catches the plain forms of `git commit`. Staging files and proposing a commit message is always fine. An approval covers only the changes shown at the time.
+- **Commits are authored by the person running the session.** The agent is a co-author in the trailer (`Co-Authored-By`), and never sets its own author or committer.
 - Before opening a PR, run the `pr-reviewer` agent (`.claude/agents/pr-reviewer.md`, on Fable) on the branch and fix or answer its findings. When opening the PR, post its report as the first comment, with a status line and how each finding was handled; checks and procedure in `docs/review-guidelines.md`.
 - Docker tests that need a clean state should use separate volumes rather than the developer's `twinship-data-pipeline_*` volumes.
 

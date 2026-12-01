@@ -1,3 +1,6 @@
+# A pull request that changes only documentation runs the fast checks (lint,
+# formatting, the hook tests) and skips the full test run; the job still runs,
+# so it can be a required status check.
 name: CI
 
 on:
@@ -11,6 +14,27 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2 # the pull request's merge commit and its first parent
+
+      # Heavy unless every changed file is documentation that no code reads; an
+      # unknown file runs everything, and so does a failed diff (the step fails).
+      # The pull request's changes are the merge commit against its first parent,
+      # the tip of the base branch; a rename counts with both paths. Pushes are
+      # always heavy.
+      - name: What changed?
+        id: scope
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          heavy=true
+          if [ "$EVENT" = "pull_request" ]; then
+            files=$(git diff --name-only --no-renames HEAD^1 HEAD)
+            other=$(printf '%s\n' "$files" | grep -vE '^(docs/|(README|CHANGELOG|CONTRIBUTING|AGENTS|CLAUDE)\.md$|LICENSE$|LICENSES/|\.github/pull_request_template\.md$)' || true)
+            [ -z "$other" ] && heavy=false
+          fi
+          echo "heavy=$heavy" >> "$GITHUB_OUTPUT"
+          echo "Heavy checks: $heavy"
 
       - uses: astral-sh/setup-uv@v5
         with:
@@ -29,5 +53,11 @@ jobs:
       - name: Check formatting (fix locally with `uv run ruff format .`)
         run: uv run ruff format --check .
 
+      # A documentation-only pull request: the hook tests only.
+      - name: Fast tests
+        if: steps.scope.outputs.heavy == 'false'
+        run: uv run pytest tests/test_review_hook.py tests/test_commit_guard.py
+
       - name: Run tests
+        if: steps.scope.outputs.heavy == 'true'
         run: uv run pytest

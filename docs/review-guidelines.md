@@ -15,6 +15,9 @@ What a review of a pull request checks before it is approved. The guidelines are
 
 - **Read the diff and the files around it,** not only the description. Check every claim against the change: a finding you haven't verified is a question, not a finding.
 - **Report what is wrong or missing, briefly.** A finding is at most three lines: file and line, what is wrong, the fix. Add why it matters only when it is not obvious, in one sentence.
+- **Check that the right checks were run:** the README's *Checks* table, by what changed, against the description and CI; before the pull request exists, a heavy check CI runs is left to CI.
+- **Scale to the change:** documentation only gets a light review (facts, links, consistency with the code, at most three findings); code, shapes, scripts, CI, hooks and data get the full review.
+- **Number the findings continuously across the groups,** so each is answered by one number.
 - **Read in full where a change needs context,** for example the whole asset when a step changes.
 - **Rank the findings:**
   - **must fix:** a bug, a broken rule below, a missing piece the pull request needs;
@@ -27,7 +30,7 @@ What a review of a pull request checks before it is approved. The guidelines are
 
 ## Already checked by CI
 
-The `lint-and-test` workflow runs `ruff check`, `ruff format --check` and `pytest` (tests that need input outside `data/` are skipped). REUSE lint is not in CI: a new file type or folder needs a check that `REUSE.toml` covers it. The `Secret scan` workflow runs gitleaks over the pull request's commits (advisory).
+The `lint-and-test` workflow runs `ruff check`, `ruff format --check` and `pytest` (tests that need input outside `data/` are skipped). A pull request that changes only documentation runs only ruff and the hook tests; any other file runs everything. REUSE lint is not in CI: a new file type or folder needs a check that `REUSE.toml` covers it. The `Secret scan` workflow runs gitleaks over the pull request's commits (advisory).
 
 ## What to check
 
