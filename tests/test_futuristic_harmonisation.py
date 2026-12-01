@@ -14,9 +14,13 @@ from twinship_harmonisation.low_level import (
 from twinship_harmonisation.low_level.fuel_functions import get_twinship_fuel_uri
 from twinship_harmonisation.low_level.futuristic_functions import (
     create_twinship_ammonia_fuel_cell,
+    create_twinship_electric_motor,
     create_twinship_ess,
+    create_twinship_frequency_converter,
     create_twinship_genset,
+    create_twinship_shore_power,
 )
+from twinship_harmonisation.low_level.propeller_functions import create_twinship_propeller
 
 # =============================================================================
 # Low-level tests
@@ -395,3 +399,56 @@ class TestFullExtractionHarmonisation:
         validator = ShaclValidator()
         conforms, report = validator.validate(full_graph, Path("shacl/"))
         assert conforms, f"SHACL validation failed:\n{report}"
+
+
+class TestOntologyV020PropertyNames:
+    """Each class gets the property names of twinship-ontology v0.2.0 (rated power)."""
+
+    VESSEL = create_twinship_uri("FV-RR-1", "test")
+
+    def _values(self, g, uri):
+        return {p: o.toPython() for p, o in g.predicate_objects(uri) if p.startswith(TWINSHIP)}
+
+    def test_frequency_converter(self):
+        uri, g = create_twinship_frequency_converter(
+            "test", "FV-FC-1", self.VESSEL, power_mw=4.0, voltage_volts=690.0, frequency_hz=50.0
+        )
+        v = self._values(g, uri)
+        assert v[TWINSHIP.twFCPowerInMW] == 4.0
+        assert v[TWINSHIP.twFCVoltageInVolts] == 690.0
+        assert v[TWINSHIP.twFCFrequencyInHz] == 50.0
+        assert not any(str(p).startswith(str(TWINSHIP.twEM)) for p in v)
+
+    def test_electric_motor(self):
+        uri, g = create_twinship_electric_motor(
+            "test", "FV-EMM-1", self.VESSEL, power_mw=4.0, voltage_volts=690.0, frequency_hz=50.0
+        )
+        v = self._values(g, uri)
+        assert v[TWINSHIP.twEMPowerInMW] == 4.0
+        assert v[TWINSHIP.twEMVoltageInVolts] == 690.0
+        assert v[TWINSHIP.twEMFrequencyInHz] == 50.0
+        assert not any(str(p).startswith(str(TWINSHIP.twFC)) for p in v)
+
+    def test_shore_power(self):
+        uri, g = create_twinship_shore_power("test", "FV-OSP-1", self.VESSEL, power_kw=2000.0)
+        assert self._values(g, uri)[TWINSHIP.twOSPPowerInKW] == 2000.0
+
+    def test_ammonia_fuel_cell(self):
+        uri, g = create_twinship_ammonia_fuel_cell(
+            namespace="test", ammcell_id="FV-AMMCELL-1", vessel_uri=self.VESSEL, power_kw=500.0
+        )
+        assert self._values(g, uri)[TWINSHIP.twAMMCELLPowerInKW] == 500.0
+
+    def test_propeller(self):
+        uri, g = create_twinship_propeller(
+            "test",
+            "FV-CPP-1",
+            self.VESSEL,
+            diameter_mm=4500.0,
+            skew_angle_degree=25.0,
+            rudder_angle_degree=35.0,
+        )
+        v = self._values(g, uri)
+        assert v[TWINSHIP.twPropellerDiameterInMm] == 4500.0
+        assert v[TWINSHIP.twPropellerSkewAngleInDegrees] == 25.0
+        assert v[TWINSHIP.twRudderAngleInDegrees] == 35.0
