@@ -175,12 +175,32 @@ uv sync                        # install all dependencies
 uv run pre-commit install      # set up git hooks (auto-formats code on commit)
 ```
 
+### Checks
+
+Run the fast checks always, and the others for what you changed, before opening a pull request. List in its description what you ran yourself. CI (`lint-and-test`) runs ruff on every pull request, and the full `pytest` unless only documentation changed: read its result before merging.
+
+| You changed | Run |
+| --- | --- |
+| **Always** | `uv run ruff check .`, `uv run ruff format --check .` and `uv run pytest` |
+| Licensing, new files or folders | `uvx --from 'reuse[charset-normalizer]' reuse lint` (not in CI) |
+| The ontology copy (`ontology/`, `shacl/twinship/`) | `scripts/sync_ontology.sh <tag>`, then `uv run pytest tests/test_ontology_copy.py` and a run of the futuristic vessel through SHACL |
+| Assets, harmonisation, `shacl/pipeline/` | `uv run pytest`; with Docker, a run of the stack for the futuristic vessel (`docker compose up -d --build`) |
+| The reviewer agent, its hook or the commit guard (`.claude/`) | `uv run pytest tests/test_review_hook.py tests/test_commit_guard.py` (part of `pytest`; they need `jq`) |
+
+### Commits by agents
+
+Commits are authored by the person running the session; the agent is a co-author in the trailer. On a work branch an agent may make a small, plain `git commit` without asking, under the conditions in `CLAUDE.md` (*Rules*); a hook (`.claude/hooks/commit-guard.sh`) checks the mechanical ones (everything staged, no ignored file, no protected path, no deletion) and leaves the rest to a person; its refusal on `develop` and `main` is best effort. Push and merge always need a person's approval.
+
+### Review
+
+Every branch is reviewed against [docs/review-guidelines.md](docs/review-guidelines.md) before its pull request into `develop` is opened; with Claude Code, by the reviewer agent in `.claude/agents/pr-reviewer.md`, which a hook keeps read-only (it needs `jq`). The report is posted as the pull request's first comment, with how each finding was handled (*Procedure* in the guidelines). CI (`lint-and-test`, required on `develop` and `main`) stays the required check.
+
 ### Ontology version
 
-`ontology/` and `shacl/twinship/` are copies of the `model/` and `shapes/` directories of one [twinship-ontology](https://github.com/twinship-eu/twinship-ontology) release; the pinned ref and commit are in `ontology/VERSION`. Do not edit them by hand. Pipeline-specific shapes live in `shacl/pipeline/` and are not touched by the sync. To move to another release, with a twinship-ontology clone next to this repository (or `TWINSHIP_ONTOLOGY_PATH` set):
+`ontology/` and `shacl/twinship/` are copies of the `model/` and `shapes/` directories of one [twinship-ontology](https://github.com/twinship-eu/twinship-ontology) release; the pinned ref, commit and a SHA-256 checksum per file are in `ontology/VERSION`. Do not edit them by hand: `tests/test_ontology_copy.py` fails if a copied file is changed, added or removed. Change the ontology in twinship-ontology and merge it there first; the sync script only accepts commits that are on `origin/main` or `origin/develop`. Pipeline-specific shapes live in `shacl/pipeline/` and are not touched by the sync. To move to another release, with a twinship-ontology clone next to this repository (or `TWINSHIP_ONTOLOGY_PATH` set):
 
 ```bash
-scripts/sync_ontology.sh v0.1.2
+scripts/sync_ontology.sh v0.1.3
 ```
 
 ### GraphDB configuration
