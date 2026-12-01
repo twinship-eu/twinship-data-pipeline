@@ -20,7 +20,7 @@ docker compose up -d --build              # full stack: Keycloak, GraphDB, Postg
 scripts/sync_ontology.sh <tag>            # update ontology/ and shacl/twinship/ from a twinship-ontology release
 ```
 
-CI (`.github/workflows/ci.yml`) runs ruff, ruff format and pytest on PRs to `develop` and `main`.
+CI (`.github/workflows/ci.yml`) runs ruff, ruff format and pytest on PRs to `develop` and `main`. A PR that changes only documentation runs ruff and the hook tests; the job still runs, so it can be required.
 
 ## Architecture
 
