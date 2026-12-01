@@ -27,7 +27,7 @@ What a review of a pull request checks before it is approved. The guidelines are
 
 ## Already checked by CI
 
-The `lint-and-test` workflow runs `ruff check`, `ruff format --check` and `pytest` (tests that need input outside `data/` are skipped). REUSE lint is not in CI: a new file type or folder needs a check that `REUSE.toml` covers it.
+The `lint-and-test` workflow runs `ruff check`, `ruff format --check` and `pytest` (tests that need input outside `data/` are skipped). REUSE lint is not in CI: a new file type or folder needs a check that `REUSE.toml` covers it. The `Secret scan` workflow runs gitleaks over the pull request's commits (advisory).
 
 ## What to check
 

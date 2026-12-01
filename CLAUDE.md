@@ -20,7 +20,7 @@ docker compose up -d --build              # full stack: Keycloak, GraphDB, Postg
 scripts/sync_ontology.sh <tag>            # update ontology/ and shacl/twinship/ from a twinship-ontology release
 ```
 
-CI (`.github/workflows/ci.yml`) runs ruff, ruff format and pytest on PRs to `develop` and `main`.
+CI (`.github/workflows/ci.yml`) runs ruff, ruff format and pytest on PRs to `develop` and `main`. A second workflow, `.github/workflows/secret-scan.yml` (job `gitleaks`), scans the commits of each pull request into `develop` for secrets; it is advisory, not a required check.
 
 ## Architecture
 
