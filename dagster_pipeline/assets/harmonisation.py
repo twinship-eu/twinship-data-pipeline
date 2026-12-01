@@ -258,7 +258,7 @@ def vessel_rdf_graph(context: AssetExecutionContext, validated_vessel_json: dict
     g = harmonise_twinship_vessel(
         **validated_vessel_json,
         source_file=source_file,
-        pipeline_version="0.1.0",
+        pipeline_version="0.2.0",
     )
 
     # Log the number of triples generated
