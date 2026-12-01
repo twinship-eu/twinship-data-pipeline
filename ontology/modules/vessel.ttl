@@ -22,11 +22,11 @@
     dcterms:rightsHolder "TwinShip Consortium" ;
     dcterms:rights "Definitions quoted from the IMO Compendium on Facilitation and Electronic Business (FAL.5/Circ.56), i.e. dcterms:description values of properties with an IMO skos:notation code and dcterms:source <https://www.imo.org/>, remain © International Maritime Organization (IMO) and are not covered by CC BY 4.0."@en ;
     pav:createdOn "2026-02-05T00:00:00+00:00"^^xsd:dateTime ;
-    pav:lastUpdateOn "2026-11-23T00:00:00+00:00"^^xsd:dateTime ;
-    pav:version "0.1.3" ;
+    pav:lastUpdateOn "2026-12-01T00:00:00+00:00"^^xsd:dateTime ;
+    pav:version "0.2.0" ;
     rdfs:comment "Vessel module for TwinShip ontology. Combines engine and hull concepts. Defines vessel types, hull-related properties, and all engine-related classes, properties, and individuals including propulsion systems, auxiliary power generation, propellers, gearboxes, shaft generators, boilers, and fuel types. Extends twinship-base foundation classes." ;
     owl:imports <https://twin-ship.eu/twinship/base> ;
-    owl:versionIRI <https://twin-ship.eu/twinship/vessel/0.1.3> .
+    owl:versionIRI <https://twin-ship.eu/twinship/vessel/0.2.0> .
 
 # #################################################################
 # #
@@ -135,7 +135,7 @@
             owl:onProperty :twBoilerFuelTempInDegC ;
             owl:someValuesFrom xsd:double ],
         [ a owl:Restriction ;
-            owl:onProperty :twBoilerFuelVolLitrePerHr ;
+            owl:onProperty :twBoilerFuelVolInLitrePerHr ;
             owl:someValuesFrom xsd:double ],
         [ a owl:Restriction ;
             owl:onProperty :twBoilerMGOInUse ;
@@ -180,7 +180,7 @@
             owl:onProperty :twCompositeExhaustGasBoilerFuelTempInDegC ;
             owl:someValuesFrom xsd:double ],
         [ a owl:Restriction ;
-            owl:onProperty :twCompositeExhaustGasBoilerFuelVolLitrePerHr ;
+            owl:onProperty :twCompositeExhaustGasBoilerFuelVolInLitrePerHr ;
             owl:someValuesFrom xsd:double ],
         [ a owl:Restriction ;
             owl:onProperty :twCompositeExhaustGasBoilerMGOInUse ;
@@ -239,7 +239,7 @@
             owl:onProperty :twEmergencyDieselGeneratorFuelTempInDegC ;
             owl:someValuesFrom xsd:double ],
         [ a owl:Restriction ;
-            owl:onProperty :twEmergencyDieselGeneratorFuelVolLitrePerHr ;
+            owl:onProperty :twEmergencyDieselGeneratorFuelVolInLitrePerHr ;
             owl:someValuesFrom xsd:double ],
         [ a owl:Restriction ;
             owl:onProperty :twEmergencyDieselGeneratorMGOInUse ;
@@ -291,7 +291,7 @@
             owl:onProperty :twFuelCostInUsdPerMT ;
             owl:someValuesFrom xsd:double ],
         [ a owl:Restriction ;
-            owl:onProperty :twFuelDensityGrav15DegCKgPerLitre ;
+            owl:onProperty :twFuelDensityAt15DegCInKgPerLitre ;
             owl:someValuesFrom xsd:double ],
         [ a owl:Restriction ;
             owl:onProperty :twFuelEmissionFactorCH4InGPerKgFuel ;
@@ -312,7 +312,7 @@
             owl:onProperty :twFuelTempInDegC ;
             owl:someValuesFrom xsd:double ],
         [ a owl:Restriction ;
-            owl:onProperty :twFuelVolLitrePerHr ;
+            owl:onProperty :twFuelVolInLitrePerHr ;
             owl:someValuesFrom xsd:double ],
         :TwinShipInanimatePhysicalObject .
 
@@ -424,7 +424,7 @@
             owl:onProperty :twSternThrusterFuelTempInDegC ;
             owl:someValuesFrom xsd:double ],
         [ a owl:Restriction ;
-            owl:onProperty :twSternThrusterFuelVolLitrePerHr ;
+            owl:onProperty :twSternThrusterFuelVolInLitrePerHr ;
             owl:someValuesFrom xsd:double ],
         [ a owl:Restriction ;
             owl:onProperty :twSternThrusterMGOInUse ;
@@ -455,7 +455,7 @@
             owl:onProperty :twPropellerBlades ;
             owl:someValuesFrom xsd:integer ],
         [ a owl:Restriction ;
-            owl:onProperty :twPropellerDiameterMm ;
+            owl:onProperty :twPropellerDiameterInMm ;
             owl:someValuesFrom xsd:double ],
         [ a owl:Restriction ;
             owl:onProperty :twPropellerEfficiency ;
@@ -473,10 +473,10 @@
             owl:onProperty :twPropellerPitchMaxInPercentage ;
             owl:someValuesFrom xsd:double ],
         [ a owl:Restriction ;
-            owl:onProperty :twPropellerSkewAngleDegree ;
+            owl:onProperty :twPropellerSkewAngleInDegrees ;
             owl:someValuesFrom xsd:double ],
         [ a owl:Restriction ;
-            owl:onProperty :twRudderAngleDegree ;
+            owl:onProperty :twRudderAngleInDegrees ;
             owl:someValuesFrom xsd:double ],
         :TwinShipInanimatePhysicalObject .
 
@@ -526,7 +526,7 @@
             owl:onProperty :twShaftGeneratorFuelTempInDegC ;
             owl:someValuesFrom xsd:double ],
         [ a owl:Restriction ;
-            owl:onProperty :twShaftGeneratorFuelVolLitrePerHr ;
+            owl:onProperty :twShaftGeneratorFuelVolInLitrePerHr ;
             owl:someValuesFrom xsd:double ],
         [ a owl:Restriction ;
             owl:onProperty :twShaftGeneratorMGOInUse ;
@@ -632,7 +632,7 @@
             owl:onProperty ido:partOf ;
             owl:someValuesFrom :VesselSystem ],
         [ a owl:Restriction ;
-            owl:onProperty :twOSPPowerInKWh ;
+            owl:onProperty :twOSPPowerInKW ;
             owl:someValuesFrom xsd:double ],
         [ a owl:Restriction ;
             owl:onProperty :twOSPTimeInHours ;
@@ -709,7 +709,7 @@
             owl:onProperty ido:partOf ;
             owl:someValuesFrom :VesselSystem ],
         [ a owl:Restriction ;
-            owl:onProperty :twEMPowerInMWh ;
+            owl:onProperty :twFCPowerInMW ;
             owl:someValuesFrom xsd:double ],
         [ a owl:Restriction ;
             owl:onProperty :twFCVoltageInVolts ;
@@ -732,13 +732,13 @@
             owl:onProperty ido:partOf ;
             owl:someValuesFrom :VesselSystem ],
         [ a owl:Restriction ;
-            owl:onProperty :twEMPowerInMWh ;
+            owl:onProperty :twEMPowerInMW ;
             owl:someValuesFrom xsd:double ],
         [ a owl:Restriction ;
-            owl:onProperty :twFCVoltageInVolts ;
+            owl:onProperty :twEMVoltageInVolts ;
             owl:someValuesFrom xsd:double ],
         [ a owl:Restriction ;
-            owl:onProperty :twFCFrequencyInHz ;
+            owl:onProperty :twEMFrequencyInHz ;
             owl:someValuesFrom xsd:double ],
         :TwinShipInanimatePhysicalObject .
 
@@ -831,7 +831,7 @@
             owl:onProperty :consume ;
             owl:someValuesFrom :Fuel ],
         [ a owl:Restriction ;
-            owl:onProperty :twAMMCELLPowerCapacityInKWh ;
+            owl:onProperty :twAMMCELLPowerInKW ;
             owl:someValuesFrom xsd:double ],
         :EnergySystem .
 
@@ -906,7 +906,7 @@
             owl:onProperty :twBowThrusterFuelTempInDegC ;
             owl:someValuesFrom xsd:double ],
         [ a owl:Restriction ;
-            owl:onProperty :twBowThrusterFuelVolLitrePerHr ;
+            owl:onProperty :twBowThrusterFuelVolInLitrePerHr ;
             owl:someValuesFrom xsd:double ],
         [ a owl:Restriction ;
             owl:onProperty :twBowThrusterMGOInUse ;
@@ -1063,126 +1063,151 @@
 :twBoilerBLRFuelMode a owl:DatatypeProperty ;
     rdfs:label "Boiler BLR fuel mode" ;
     rdfs:comment "Boiler BLR fuel mode for boiler system. Inherits semantics from twBLRFuelMode." ;
+    rdfs:range xsd:integer ;
     rdfs:subPropertyOf :twBLRFuelMode .
 
 :twBoilerDOTemperatureInDegC a owl:DatatypeProperty ;
     rdfs:label "Boiler DO temperature in degrees C" ;
     rdfs:comment "Boiler Diesel Oil input temperature in degrees Celsius." ;
+    rdfs:range xsd:double ;
     rdfs:subPropertyOf :twDOTemperatureInDegC .
 
 :twBoilerDOTemperatureRetInDegC a owl:DatatypeProperty ;
     rdfs:label "Boiler DO temperature return in degrees C" ;
     rdfs:comment "Boiler DO temperature return in degrees Celsius." ;
+    rdfs:range xsd:double ;
     rdfs:subPropertyOf :twDOTemperatureInDegC .
 
 :twBoilerDOVolInLitrePerHr a owl:DatatypeProperty ;
     rdfs:label "Boiler DO vol in litre per hr" ;
     rdfs:comment "Boiler Diesel Oil volume flow in litres per hour." ;
+    rdfs:range xsd:double ;
     rdfs:subPropertyOf :twDOVolInLitrePerHr .
 
 :twBoilerDOVolRetInLitrePerHr a owl:DatatypeProperty ;
     rdfs:label "Boiler DO vol return in litre per hr" ;
     rdfs:comment "Boiler DO volume return in litres per hour." ;
+    rdfs:range xsd:double ;
     rdfs:subPropertyOf :twDOVolInLitrePerHr .
 
 :twBoilerEmergencyDOMode a owl:DatatypeProperty ;
     rdfs:label "Boiler emergency DO mode" ;
     rdfs:comment "Boiler emergency Diesel Oil mode. Values: 1 (active), 0 (inactive)." ;
+    rdfs:range xsd:integer ;
     rdfs:subPropertyOf :twEmergencyDOMode .
 
 :twBoilerFuelTempInDegC a owl:DatatypeProperty ;
     rdfs:label "Boiler fuel temp in degrees C" ;
     rdfs:comment "Boiler fuel temperature in degrees Celsius." ;
+    rdfs:range xsd:double ;
     rdfs:subPropertyOf :twFuelTempInDegC .
 
-:twBoilerFuelVolLitrePerHr a owl:DatatypeProperty ;
-    rdfs:label "Boiler fuel vol litre per hr" ;
+:twBoilerFuelVolInLitrePerHr a owl:DatatypeProperty ;
+    rdfs:label "Boiler fuel vol in litre per hr" ;
     rdfs:comment "Boiler fuel volume flow in litres per hour." ;
-    rdfs:subPropertyOf :twFuelVolLitrePerHr .
+    rdfs:range xsd:double ;
+    rdfs:subPropertyOf :twFuelVolInLitrePerHr .
 
 :twBoilerMGOInUse a owl:DatatypeProperty ;
     rdfs:label "Boiler MGO in use" ;
     rdfs:comment "Indicates if boiler is using Marine Gas Oil. Values: 1 (yes), 0 (no)." ;
+    rdfs:range xsd:integer ;
     rdfs:subPropertyOf :twMGOInUse .
 
 :twBoilerMGOMassInKgPerHr a owl:DatatypeProperty ;
     rdfs:label "Boiler MGO mass in kg per hr" ;
     rdfs:comment "Boiler Marine Gas Oil mass flow in kg per hour." ;
+    rdfs:range xsd:double ;
     rdfs:subPropertyOf :twMGOMassInKgPerHr .
 
 :twBoilerMassInKgPerHr a owl:DatatypeProperty ;
     rdfs:label "Boiler mass in kg per hr" ;
     rdfs:comment "Boiler fuel mass flow in kg per hour." ;
+    rdfs:range xsd:double ;
     rdfs:subPropertyOf :twEmergencyMassInKgPerHr .
 
 :twBoilerPowerMaxInKW a owl:DatatypeProperty ;
     rdfs:label "Boiler power max in kW" ;
     rdfs:comment "Maximum boiler power output in kilowatts." ;
+    rdfs:range xsd:double ;
     rdfs:subPropertyOf :twPowerMaxInKW .
 
 :twBoilerSpeedMaxInRevPerMin a owl:DatatypeProperty ;
     rdfs:label "Boiler speed max in rev per min" ;
     rdfs:comment "Maximum boiler motor speed in revolutions per minute." ;
+    rdfs:range xsd:double ;
     rdfs:subPropertyOf :twSpeedMaxInRevPerMin .
 
 :twBowThrusterBLRFuelMode a owl:DatatypeProperty ;
     rdfs:label "Bow thruster BLR fuel mode" ;
     rdfs:comment "Bow thruster BLR fuel mode. Values: 1 (active), 0 (inactive)." ;
+    rdfs:range xsd:integer ;
     rdfs:subPropertyOf :twBLRFuelMode .
 
 :twBowThrusterDOTemperatureInDegC a owl:DatatypeProperty ;
     rdfs:label "Bow thruster DO temperature in degrees C" ;
     rdfs:comment "Bow thruster Diesel Oil input temperature in degrees Celsius." ;
+    rdfs:range xsd:double ;
     rdfs:subPropertyOf :twDOTemperatureInDegC .
 
 :twBowThrusterDOVolInLitrePerHr a owl:DatatypeProperty ;
     rdfs:label "Bow thruster DO vol in litre per hr" ;
     rdfs:comment "Bow thruster Diesel Oil volume flow in litres per hour." ;
+    rdfs:range xsd:double ;
     rdfs:subPropertyOf :twDOVolInLitrePerHr .
 
 :twBowThrusterEmergencyDOMode a owl:DatatypeProperty ;
     rdfs:label "Bow thruster emergency DO mode" ;
     rdfs:comment "Bow thruster emergency Diesel Oil mode. Values: 1 (active), 0 (inactive)." ;
+    rdfs:range xsd:integer ;
     rdfs:subPropertyOf :twEmergencyDOMode .
 
 :twBowThrusterFuelTempInDegC a owl:DatatypeProperty ;
     rdfs:label "Bow thruster fuel temp in degrees C" ;
     rdfs:comment "Bow thruster fuel temperature in degrees Celsius." ;
+    rdfs:range xsd:double ;
     rdfs:subPropertyOf :twFuelTempInDegC .
 
-:twBowThrusterFuelVolLitrePerHr a owl:DatatypeProperty ;
-    rdfs:label "Bow thruster fuel vol litre per hr" ;
+:twBowThrusterFuelVolInLitrePerHr a owl:DatatypeProperty ;
+    rdfs:label "Bow thruster fuel vol in litre per hr" ;
     rdfs:comment "Bow thruster fuel volume flow in litres per hour." ;
-    rdfs:subPropertyOf :twFuelVolLitrePerHr .
+    rdfs:range xsd:double ;
+    rdfs:subPropertyOf :twFuelVolInLitrePerHr .
 
 :twBowThrusterMGOInUse a owl:DatatypeProperty ;
     rdfs:label "Bow thruster MGO in use" ;
     rdfs:comment "Indicates if bow thruster is using Marine Gas Oil. Values: 1 (yes), 0 (no)." ;
+    rdfs:range xsd:integer ;
     rdfs:subPropertyOf :twMGOInUse .
 
 :twBowThrusterMGOMassInKgPerHr a owl:DatatypeProperty ;
     rdfs:label "Bow thruster MGO mass in kg per hr" ;
     rdfs:comment "Bow thruster Marine Gas Oil mass flow in kg per hour." ;
+    rdfs:range xsd:double ;
     rdfs:subPropertyOf :twMGOMassInKgPerHr .
 
 :twBowThrusterMassInKgPerHr a owl:DatatypeProperty ;
     rdfs:label "Bow thruster mass in kg per hr" ;
     rdfs:comment "Bow thruster fuel mass flow in kg per hour." ;
+    rdfs:range xsd:double ;
     rdfs:subPropertyOf :twEmergencyMassInKgPerHr .
 
 :twBowThrusterPowerMaxInKW a owl:DatatypeProperty ;
     rdfs:label "Bow thruster power max in kW" ;
     rdfs:comment "Maximum bow thruster power output in kilowatts." ;
+    rdfs:range xsd:double ;
     rdfs:subPropertyOf :twPowerMaxInKW .
 
 :twBowThrusterSpeedMaxInRevPerMin a owl:DatatypeProperty ;
     rdfs:label "Bow thruster speed max in rev per min" ;
     rdfs:comment "Maximum bow thruster motor speed in revolutions per minute." ;
+    rdfs:range xsd:double ;
     rdfs:subPropertyOf :twSpeedMaxInRevPerMin .
 
 :twCommonDOMode a owl:DatatypeProperty ;
     rdfs:label "Common DO mode" ;
     rdfs:comment "Common Diesel Oil mode across systems. Values: 1 (active), 0 (inactive)." ;
+    rdfs:range xsd:integer ;
     rdfs:subPropertyOf :twDOMode .
 
 :twCommonFuelMode a owl:DatatypeProperty ;
@@ -1198,61 +1223,73 @@
 :twCompositeExhaustGasBoilerBLRFuelMode a owl:DatatypeProperty ;
     rdfs:label "Composite exhaust gas boiler BLR fuel mode" ;
     rdfs:comment "Composite exhaust gas boiler BLR fuel mode. Values: 1 (active), 0 (inactive)." ;
+    rdfs:range xsd:integer ;
     rdfs:subPropertyOf :twBLRFuelMode .
 
 :twCompositeExhaustGasBoilerDOTemperatureInDegC a owl:DatatypeProperty ;
     rdfs:label "Composite exhaust gas boiler DO temperature in degrees C" ;
     rdfs:comment "Composite exhaust gas boiler Diesel Oil input temperature in degrees Celsius." ;
+    rdfs:range xsd:double ;
     rdfs:subPropertyOf :twDOTemperatureInDegC .
 
 :twCompositeExhaustGasBoilerDOVolInLitrePerHr a owl:DatatypeProperty ;
     rdfs:label "Composite exhaust gas boiler DO vol in litre per hr" ;
     rdfs:comment "Composite exhaust gas boiler Diesel Oil volume flow in litres per hour." ;
+    rdfs:range xsd:double ;
     rdfs:subPropertyOf :twDOVolInLitrePerHr .
 
 :twCompositeExhaustGasBoilerEmergencyDOMode a owl:DatatypeProperty ;
     rdfs:label "Composite exhaust gas boiler emergency DO mode" ;
     rdfs:comment "Composite exhaust gas boiler emergency Diesel Oil mode. Values: 1 (active), 0 (inactive)." ;
+    rdfs:range xsd:integer ;
     rdfs:subPropertyOf :twEmergencyDOMode .
 
 :twCompositeExhaustGasBoilerFuelTempInDegC a owl:DatatypeProperty ;
     rdfs:label "Composite exhaust gas boiler fuel temp in degrees C" ;
     rdfs:comment "Composite exhaust gas boiler fuel temperature in degrees Celsius." ;
+    rdfs:range xsd:double ;
     rdfs:subPropertyOf :twFuelTempInDegC .
 
-:twCompositeExhaustGasBoilerFuelVolLitrePerHr a owl:DatatypeProperty ;
-    rdfs:label "Composite exhaust gas boiler fuel vol litre per hr" ;
+:twCompositeExhaustGasBoilerFuelVolInLitrePerHr a owl:DatatypeProperty ;
+    rdfs:label "Composite exhaust gas boiler fuel vol in litre per hr" ;
     rdfs:comment "Composite exhaust gas boiler fuel volume flow in litres per hour." ;
-    rdfs:subPropertyOf :twFuelVolLitrePerHr .
+    rdfs:range xsd:double ;
+    rdfs:subPropertyOf :twFuelVolInLitrePerHr .
 
 :twCompositeExhaustGasBoilerMGOInUse a owl:DatatypeProperty ;
     rdfs:label "Composite exhaust gas boiler MGO in use" ;
     rdfs:comment "Indicates if composite exhaust gas boiler is using Marine Gas Oil. Values: 1 (yes), 0 (no)." ;
+    rdfs:range xsd:integer ;
     rdfs:subPropertyOf :twMGOInUse .
 
 :twCompositeExhaustGasBoilerMGOMassInKgPerHr a owl:DatatypeProperty ;
     rdfs:label "Composite exhaust gas boiler MGO mass in kg per hr" ;
     rdfs:comment "Composite exhaust gas boiler Marine Gas Oil mass flow in kg per hour." ;
+    rdfs:range xsd:double ;
     rdfs:subPropertyOf :twMGOMassInKgPerHr .
 
 :twCompositeExhaustGasBoilerMassInKgPerHr a owl:DatatypeProperty ;
     rdfs:label "Composite exhaust gas boiler mass in kg per hr" ;
     rdfs:comment "Composite exhaust gas boiler fuel mass flow in kg per hour." ;
+    rdfs:range xsd:double ;
     rdfs:subPropertyOf :twEmergencyMassInKgPerHr .
 
 :twCompositeExhaustGasBoilerPowerMaxInKW a owl:DatatypeProperty ;
     rdfs:label "Composite exhaust gas boiler power max in kW" ;
     rdfs:comment "Maximum composite exhaust gas boiler power output in kilowatts." ;
+    rdfs:range xsd:double ;
     rdfs:subPropertyOf :twPowerMaxInKW .
 
 :twCompositeExhaustGasBoilerSpeedMaxInRevPerMin a owl:DatatypeProperty ;
     rdfs:label "Composite exhaust gas boiler speed max in rev per min" ;
     rdfs:comment "Maximum composite exhaust gas boiler motor speed in revolutions per minute." ;
+    rdfs:range xsd:double ;
     rdfs:subPropertyOf :twSpeedMaxInRevPerMin .
 
 :twDieselEnginePowerMaxInKW a owl:DatatypeProperty ;
     rdfs:label "Diesel engine power max in kW" ;
     rdfs:comment "Maximum diesel engine power output in kilowatts." ;
+    rdfs:range xsd:double ;
     rdfs:subPropertyOf :twPowerMaxInKW .
 
 :twDieselEngineSpeedInRevPerMin a owl:DatatypeProperty ;
@@ -1282,56 +1319,67 @@
 :twEmergencyDieselGeneratorBLRFuelMode a owl:DatatypeProperty ;
     rdfs:label "Emergency diesel generator BLR fuel mode" ;
     rdfs:comment "Emergency diesel generator BLR fuel mode. Values: 1 (active), 0 (inactive)." ;
+    rdfs:range xsd:integer ;
     rdfs:subPropertyOf :twBLRFuelMode .
 
 :twEmergencyDieselGeneratorDOTemperatureInDegC a owl:DatatypeProperty ;
     rdfs:label "Emergency diesel generator DO temperature in degrees C" ;
     rdfs:comment "Emergency diesel generator Diesel Oil input temperature in degrees Celsius." ;
+    rdfs:range xsd:double ;
     rdfs:subPropertyOf :twDOTemperatureInDegC .
 
 :twEmergencyDieselGeneratorDOVolInLitrePerHr a owl:DatatypeProperty ;
     rdfs:label "Emergency diesel generator DO vol in litre per hr" ;
     rdfs:comment "Emergency diesel generator Diesel Oil volume flow in litres per hour." ;
+    rdfs:range xsd:double ;
     rdfs:subPropertyOf :twDOVolInLitrePerHr .
 
 :twEmergencyDieselGeneratorEmergencyDOMode a owl:DatatypeProperty ;
     rdfs:label "Emergency diesel generator emergency DO mode" ;
     rdfs:comment "Emergency diesel generator emergency Diesel Oil mode. Values: 1 (active), 0 (inactive)." ;
+    rdfs:range xsd:integer ;
     rdfs:subPropertyOf :twEmergencyDOMode .
 
 :twEmergencyDieselGeneratorFuelTempInDegC a owl:DatatypeProperty ;
     rdfs:label "Emergency diesel generator fuel temp in degrees C" ;
     rdfs:comment "Emergency diesel generator fuel temperature in degrees Celsius." ;
+    rdfs:range xsd:double ;
     rdfs:subPropertyOf :twFuelTempInDegC .
 
-:twEmergencyDieselGeneratorFuelVolLitrePerHr a owl:DatatypeProperty ;
-    rdfs:label "Emergency diesel generator fuel vol litre per hr" ;
+:twEmergencyDieselGeneratorFuelVolInLitrePerHr a owl:DatatypeProperty ;
+    rdfs:label "Emergency diesel generator fuel vol in litre per hr" ;
     rdfs:comment "Emergency diesel generator fuel volume flow in litres per hour." ;
-    rdfs:subPropertyOf :twFuelVolLitrePerHr .
+    rdfs:range xsd:double ;
+    rdfs:subPropertyOf :twFuelVolInLitrePerHr .
 
 :twEmergencyDieselGeneratorMGOInUse a owl:DatatypeProperty ;
     rdfs:label "Emergency diesel generator MGO in use" ;
     rdfs:comment "Indicates if emergency diesel generator is using Marine Gas Oil. Values: 1 (yes), 0 (no)." ;
+    rdfs:range xsd:integer ;
     rdfs:subPropertyOf :twMGOInUse .
 
 :twEmergencyDieselGeneratorMGOMassInKgPerHr a owl:DatatypeProperty ;
     rdfs:label "Emergency diesel generator MGO mass in kg per hr" ;
     rdfs:comment "Emergency diesel generator Marine Gas Oil mass flow in kg per hour." ;
+    rdfs:range xsd:double ;
     rdfs:subPropertyOf :twMGOMassInKgPerHr .
 
 :twEmergencyDieselGeneratorMassInKgPerHr a owl:DatatypeProperty ;
     rdfs:label "Emergency diesel generator mass in kg per hr" ;
     rdfs:comment "Emergency diesel generator fuel mass flow in kg per hour." ;
+    rdfs:range xsd:double ;
     rdfs:subPropertyOf :twEmergencyMassInKgPerHr .
 
 :twEmergencyDieselGeneratorPowerMaxInKW a owl:DatatypeProperty ;
     rdfs:label "Emergency diesel generator power max in kW" ;
     rdfs:comment "Maximum emergency diesel generator power output in kilowatts." ;
+    rdfs:range xsd:double ;
     rdfs:subPropertyOf :twPowerMaxInKW .
 
 :twEmergencyDieselGeneratorSpeedMaxInRevPerMin a owl:DatatypeProperty ;
     rdfs:label "Emergency diesel generator speed max in rev per min" ;
     rdfs:comment "Maximum emergency diesel generator speed in revolutions per minute." ;
+    rdfs:range xsd:double ;
     rdfs:subPropertyOf :twSpeedMaxInRevPerMin .
 
 :twEmergencyDOMode a owl:DatatypeProperty ;
@@ -1377,10 +1425,6 @@
 :twFuelConsumptionRateInMTPerHr a owl:DatatypeProperty ;
     rdfs:label "Fuel consumption rate in MT per hr" ;
     rdfs:comment "Fuel consumption rate in metric tons per hour." ;
-    skos:notation "IMO0790" ;
-    skos:altLabel "Fuel bunker pumping rate" ;
-    dcterms:description "The maximum pumping rate of the fuel being supplied by the bunker barge. Measurement is cubic meters per hour, or metric tonne per hour. (Numeric field, integer)." ;
-    dcterms:source <https://www.imo.org/> ;
     rdfs:range xsd:double ;
     rdfs:subPropertyOf :TwinShipDataProperties .
 
@@ -1390,8 +1434,8 @@
     rdfs:range xsd:double ;
     rdfs:subPropertyOf :TwinShipDataProperties .
 
-:twFuelDensityGrav15DegCKgPerLitre a owl:DatatypeProperty ;
-    rdfs:label "Fuel density grav 15C kg per litre" ;
+:twFuelDensityAt15DegCInKgPerLitre a owl:DatatypeProperty ;
+    rdfs:label "Fuel density at 15 degrees C in kg per litre" ;
     rdfs:comment "Fuel density at 15 degrees Celsius in kilograms per litre." ;
     skos:notation "IMO0659" ;
     skos:altLabel "Fuel, density" ;
@@ -1421,6 +1465,7 @@
 :twFuelFlowTemperatureMaxInDegC a owl:DatatypeProperty ;
     rdfs:label "Fuel flow temperature max in degrees C" ;
     rdfs:comment "Maximum fuel flow temperature in degrees Celsius." ;
+    rdfs:range xsd:double ;
     rdfs:subPropertyOf :twTemperatureMaxInDegC .
 
 :twFuelLHVKJPerKg a owl:DatatypeProperty ;
@@ -1441,8 +1486,8 @@
     rdfs:range xsd:double ;
     rdfs:subPropertyOf :TwinShipDataProperties .
 
-:twFuelVolLitrePerHr a owl:DatatypeProperty ;
-    rdfs:label "Fuel vol litre per hr" ;
+:twFuelVolInLitrePerHr a owl:DatatypeProperty ;
+    rdfs:label "Fuel vol in litre per hr" ;
     rdfs:comment "Fuel volume flow in litres per hour." ;
     rdfs:range xsd:double ;
     rdfs:subPropertyOf :TwinShipDataProperties .
@@ -1468,10 +1513,7 @@
 :twGeneratorPowerMaxInKW a owl:DatatypeProperty ;
     rdfs:label "Generator power max in kW" ;
     rdfs:comment "Maximum generator power output in kilowatts." ;
-    skos:notation "IMO0647" ;
-    skos:altLabel "Generator production" ;
-    dcterms:description "The measure of the production of a generator not used for propulsion, in kilowatt hours since last reporting." ;
-    dcterms:source <https://www.imo.org/> ;
+    rdfs:range xsd:double ;
     rdfs:subPropertyOf :twPowerMaxInKW .
 
 :twGeneratorSpeedInRevPerMin a owl:DatatypeProperty ;
@@ -1505,11 +1547,13 @@
     skos:altLabel "Main Engine Air Pressure" ;
     dcterms:description "The pressure of the air supplied to the main engine for combustion or other purposes, measured at the designated point in the air system." ;
     dcterms:source <https://www.iso.org/> ;
+    rdfs:range xsd:double ;
     rdfs:subPropertyOf :twPressureMaxInHPa .
 
 :twInletAirTemperatureMaxInDegC a owl:DatatypeProperty ;
     rdfs:label "Inlet air temperature max in degrees C" ;
     rdfs:comment "Maximum inlet air temperature in degrees Celsius." ;
+    rdfs:range xsd:double ;
     rdfs:subPropertyOf :twTemperatureMaxInDegC .
 
 :twInletAirTemperatureInDegC a owl:DatatypeProperty ;
@@ -1525,21 +1569,25 @@
 :twLtCoolingSeawater1TemperatureMaxInDegC a owl:DatatypeProperty ;
     rdfs:label "LT cooling seawater 1 temperature max in degrees C" ;
     rdfs:comment "Maximum LT cooling seawater 1 temperature in degrees Celsius." ;
+    rdfs:range xsd:double ;
     rdfs:subPropertyOf :twLtCoolingSeawaterTemperatureMaxInDegC .
 
 :twLtCoolingSeawater2TemperatureMaxInDegC a owl:DatatypeProperty ;
     rdfs:label "LT cooling seawater 2 temperature max in degrees C" ;
     rdfs:comment "Maximum LT cooling seawater 2 temperature in degrees Celsius." ;
+    rdfs:range xsd:double ;
     rdfs:subPropertyOf :twLtCoolingSeawaterTemperatureMaxInDegC .
 
 :twLtCoolingSeawaterTemperatureMaxInDegC a owl:DatatypeProperty ;
     rdfs:label "LT cooling seawater temperature max in degrees C" ;
     rdfs:comment "Maximum low-temperature cooling seawater temperature in degrees Celsius." ;
+    rdfs:range xsd:double ;
     rdfs:subPropertyOf :twTemperatureMaxInDegC .
 
 :twMeCoolingWaterTemperatureMaxInDegC a owl:DatatypeProperty ;
     rdfs:label "ME cooling water temperature max in degrees C" ;
     rdfs:comment "Maximum main engine cooling water temperature in degrees Celsius." ;
+    rdfs:range xsd:double ;
     rdfs:subPropertyOf :twTemperatureMaxInDegC .
 
 :twMeCoolingWaterTemperatureInDegC a owl:DatatypeProperty ;
@@ -1588,8 +1636,8 @@
     rdfs:range xsd:integer ;
     rdfs:subPropertyOf :TwinShipDataProperties .
 
-:twPropellerDiameterMm a owl:DatatypeProperty ;
-    rdfs:label "Propeller diameter mm" ;
+:twPropellerDiameterInMm a owl:DatatypeProperty ;
+    rdfs:label "Propeller diameter in mm" ;
     rdfs:comment "Propeller diameter in millimetres." ;
     rdfs:range xsd:double ;
     rdfs:subPropertyOf :TwinShipDataProperties .
@@ -1624,14 +1672,14 @@
     rdfs:range xsd:double ;
     rdfs:subPropertyOf :TwinShipDataProperties .
 
-:twPropellerSkewAngleDegree a owl:DatatypeProperty ;
-    rdfs:label "Propeller skew angle degree" ;
+:twPropellerSkewAngleInDegrees a owl:DatatypeProperty ;
+    rdfs:label "Propeller skew angle in degrees" ;
     rdfs:comment "Propeller skew angle in degrees." ;
     rdfs:range xsd:double ;
     rdfs:subPropertyOf :TwinShipDataProperties .
 
-:twRudderAngleDegree a owl:DatatypeProperty ;
-    rdfs:label "Rudder angle degree" ;
+:twRudderAngleInDegrees a owl:DatatypeProperty ;
+    rdfs:label "Rudder angle in degrees" ;
     rdfs:comment "Rudder angle in degrees." ;
     rdfs:range xsd:double ;
     rdfs:subPropertyOf :TwinShipDataProperties .
@@ -1639,6 +1687,7 @@
 :twScavengerAirRecTemperatureMaxInDegC a owl:DatatypeProperty ;
     rdfs:label "Scavenger air rec temperature max in degrees C" ;
     rdfs:comment "Maximum scavenger air receiver temperature in degrees Celsius." ;
+    rdfs:range xsd:double ;
     rdfs:subPropertyOf :twTemperatureMaxInDegC .
 
 :twScavengerAirRecTemperatureInDegC a owl:DatatypeProperty ;
@@ -1654,11 +1703,13 @@
 :twShaftGeneratorBLRFuelMode a owl:DatatypeProperty ;
     rdfs:label "Shaft generator BLR fuel mode" ;
     rdfs:comment "Shaft generator BLR fuel mode. Values: 1 (active), 0 (inactive)." ;
+    rdfs:range xsd:integer ;
     rdfs:subPropertyOf :twBLRFuelMode .
 
 :twShaftGeneratorDOTemperatureInDegC a owl:DatatypeProperty ;
     rdfs:label "Shaft generator DO temperature in degrees C" ;
     rdfs:comment "Shaft generator Diesel Oil input temperature in degrees Celsius." ;
+    rdfs:range xsd:double ;
     rdfs:subPropertyOf :twDOTemperatureInDegC .
 
 :twShaftGeneratorDOVolInLitrePerHr a owl:DatatypeProperty ;
@@ -1670,45 +1721,49 @@
 :twShaftGeneratorEmergencyDOMode a owl:DatatypeProperty ;
     rdfs:label "Shaft generator emergency DO mode" ;
     rdfs:comment "Shaft generator emergency Diesel Oil mode. Values: 1 (active), 0 (inactive)." ;
+    rdfs:range xsd:integer ;
     rdfs:subPropertyOf :twEmergencyDOMode .
 
 :twShaftGeneratorFuelTempInDegC a owl:DatatypeProperty ;
     rdfs:label "Shaft generator fuel temp in degrees C" ;
     rdfs:comment "Shaft generator fuel temperature in degrees Celsius." ;
-    skos:notation "IMO0788" ;
-    skos:altLabel "Fuel bunker temperature" ;
-    dcterms:description "The temperature of the fuel bunkers in the bunker tanker / supplying barge. Measured in degree Celsius. (Numeric value with two decimals)." ;
-    dcterms:source <https://www.imo.org/> ;
+    rdfs:range xsd:double ;
     rdfs:subPropertyOf :twFuelTempInDegC .
 
-:twShaftGeneratorFuelVolLitrePerHr a owl:DatatypeProperty ;
-    rdfs:label "Shaft generator fuel vol litre per hr" ;
+:twShaftGeneratorFuelVolInLitrePerHr a owl:DatatypeProperty ;
+    rdfs:label "Shaft generator fuel vol in litre per hr" ;
     rdfs:comment "Shaft generator fuel volume flow in litres per hour." ;
-    rdfs:subPropertyOf :twFuelVolLitrePerHr .
+    rdfs:range xsd:double ;
+    rdfs:subPropertyOf :twFuelVolInLitrePerHr .
 
 :twShaftGeneratorMGOInUse a owl:DatatypeProperty ;
     rdfs:label "Shaft generator MGO in use" ;
     rdfs:comment "Indicates if shaft generator is using Marine Gas Oil. Values: 1 (yes), 0 (no)." ;
+    rdfs:range xsd:integer ;
     rdfs:subPropertyOf :twMGOInUse .
 
 :twShaftGeneratorMGOMassInKgPerHr a owl:DatatypeProperty ;
     rdfs:label "Shaft generator MGO mass in kg per hr" ;
     rdfs:comment "Shaft generator Marine Gas Oil mass flow in kg per hour." ;
+    rdfs:range xsd:double ;
     rdfs:subPropertyOf :twMGOMassInKgPerHr .
 
 :twShaftGeneratorMassInKgPerHr a owl:DatatypeProperty ;
     rdfs:label "Shaft generator mass in kg per hr" ;
     rdfs:comment "Shaft generator fuel mass flow in kg per hour." ;
+    rdfs:range xsd:double ;
     rdfs:subPropertyOf :twEmergencyMassInKgPerHr .
 
 :twShaftGeneratorPowerMaxInKW a owl:DatatypeProperty ;
     rdfs:label "Shaft generator power max in kW" ;
     rdfs:comment "Maximum shaft generator power output in kilowatts." ;
+    rdfs:range xsd:double ;
     rdfs:subPropertyOf :twPowerMaxInKW .
 
 :twShaftGeneratorSpeedMaxInRevPerMin a owl:DatatypeProperty ;
     rdfs:label "Shaft generator speed max in rev per min" ;
     rdfs:comment "Maximum shaft generator speed in revolutions per minute." ;
+    rdfs:range xsd:double ;
     rdfs:subPropertyOf :twSpeedMaxInRevPerMin .
 
 :twShaftPowerMaxInKW a owl:DatatypeProperty ;
@@ -1718,15 +1773,13 @@
     skos:altLabel "Main Engine Shaft Power" ;
     dcterms:description "The actual power delivered by the main engine to the propulsion shaft, measured at the output flange of the engine." ;
     dcterms:source <https://www.iso.org/> ;
+    rdfs:range xsd:double ;
     rdfs:subPropertyOf :twPowerMaxInKW .
 
 :twShaftSpeedMaxInRevPerMin a owl:DatatypeProperty ;
     rdfs:label "Shaft speed max in rev per min" ;
     rdfs:comment "Maximum shaft rotational speed in revolutions per minute." ;
-    skos:notation "IMO0617" ;
-    skos:altLabel "Speed propeller" ;
-    dcterms:description "The average of each propeller(s) speed measured in Revolutions Per Minute (RPM)." ;
-    dcterms:source <https://www.imo.org/> ;
+    rdfs:range xsd:double ;
     rdfs:subPropertyOf :twSpeedMaxInRevPerMin .
 
 :twShaftTorqueMaxInKnm a owl:DatatypeProperty ;
@@ -1735,7 +1788,8 @@
     skos:notation "ME_SHFT_TOR" ;
     skos:altLabel "Main Engine Shaft Torque" ;
     dcterms:description "The torque transmitted by the main engine to the propulsion shaft, measured at the output flange of the engine." ;
-    dcterms:source "<https://www.iso.org/>" ;
+    dcterms:source <https://www.iso.org/> ;
+    rdfs:range xsd:double ;
     rdfs:subPropertyOf :twTorqueMaxInKnm .
 
 :twSpeedMaxInRevPerMin a owl:DatatypeProperty ;
@@ -1747,56 +1801,67 @@
 :twSternThrusterBLRFuelMode a owl:DatatypeProperty ;
     rdfs:label "Stern thruster BLR fuel mode" ;
     rdfs:comment "Stern thruster BLR fuel mode. Values: 1 (active), 0 (inactive)." ;
+    rdfs:range xsd:integer ;
     rdfs:subPropertyOf :twBLRFuelMode .
 
 :twSternThrusterDOTemperatureInDegC a owl:DatatypeProperty ;
     rdfs:label "Stern thruster DO temperature in degrees C" ;
     rdfs:comment "Stern thruster Diesel Oil input temperature in degrees Celsius." ;
+    rdfs:range xsd:double ;
     rdfs:subPropertyOf :twDOTemperatureInDegC .
 
 :twSternThrusterDOVolInLitrePerHr a owl:DatatypeProperty ;
     rdfs:label "Stern thruster DO vol in litre per hr" ;
     rdfs:comment "Stern thruster Diesel Oil volume flow in litres per hour." ;
+    rdfs:range xsd:double ;
     rdfs:subPropertyOf :twDOVolInLitrePerHr .
 
 :twSternThrusterEmergencyDOMode a owl:DatatypeProperty ;
     rdfs:label "Stern thruster emergency DO mode" ;
     rdfs:comment "Stern thruster emergency Diesel Oil mode. Values: 1 (active), 0 (inactive)." ;
+    rdfs:range xsd:integer ;
     rdfs:subPropertyOf :twEmergencyDOMode .
 
 :twSternThrusterFuelTempInDegC a owl:DatatypeProperty ;
     rdfs:label "Stern thruster fuel temp in degrees C" ;
     rdfs:comment "Stern thruster fuel temperature in degrees Celsius." ;
+    rdfs:range xsd:double ;
     rdfs:subPropertyOf :twFuelTempInDegC .
 
-:twSternThrusterFuelVolLitrePerHr a owl:DatatypeProperty ;
-    rdfs:label "Stern thruster fuel vol litre per hr" ;
+:twSternThrusterFuelVolInLitrePerHr a owl:DatatypeProperty ;
+    rdfs:label "Stern thruster fuel vol in litre per hr" ;
     rdfs:comment "Stern thruster fuel volume flow in litres per hour." ;
-    rdfs:subPropertyOf :twFuelVolLitrePerHr .
+    rdfs:range xsd:double ;
+    rdfs:subPropertyOf :twFuelVolInLitrePerHr .
 
 :twSternThrusterMGOInUse a owl:DatatypeProperty ;
     rdfs:label "Stern thruster MGO in use" ;
     rdfs:comment "Indicates if stern thruster is using Marine Gas Oil. Values: 1 (yes), 0 (no)." ;
+    rdfs:range xsd:integer ;
     rdfs:subPropertyOf :twMGOInUse .
 
 :twSternThrusterMGOMassInKgPerHr a owl:DatatypeProperty ;
     rdfs:label "Stern thruster MGO mass in kg per hr" ;
     rdfs:comment "Stern thruster Marine Gas Oil mass flow in kg per hour." ;
+    rdfs:range xsd:double ;
     rdfs:subPropertyOf :twMGOMassInKgPerHr .
 
 :twSternThrusterMassInKgPerHr a owl:DatatypeProperty ;
     rdfs:label "Stern thruster mass in kg per hr" ;
     rdfs:comment "Stern thruster fuel mass flow in kg per hour." ;
+    rdfs:range xsd:double ;
     rdfs:subPropertyOf :twEmergencyMassInKgPerHr .
 
 :twSternThrusterPowerMaxInKW a owl:DatatypeProperty ;
     rdfs:label "Stern thruster power max in kW" ;
     rdfs:comment "Maximum stern thruster power output in kilowatts." ;
+    rdfs:range xsd:double ;
     rdfs:subPropertyOf :twPowerMaxInKW .
 
 :twSternThrusterSpeedMaxInRevPerMin a owl:DatatypeProperty ;
     rdfs:label "Stern thruster speed max in rev per min" ;
     rdfs:comment "Maximum stern thruster motor speed in revolutions per minute." ;
+    rdfs:range xsd:double ;
     rdfs:subPropertyOf :twSpeedMaxInRevPerMin .
 
 :twTemperatureMaxInDegC a owl:DatatypeProperty ;
@@ -1841,10 +1906,11 @@
     rdfs:range xsd:double ;
     rdfs:subPropertyOf :TwinShipDataProperties .
 
-:twEMPowerInMWh a owl:DatatypeProperty ;
-    rdfs:label "EM power in MWh" ;
-    rdfs:comment "Electric motor power capacity in megawatt-hours." ;
-    rdfs:subPropertyOf :twPowerMaxInKW .
+:twEMPowerInMW a owl:DatatypeProperty ;
+    rdfs:label "EM power in MW" ;
+    rdfs:comment "Rated power of the electric motor in megawatts." ;
+    rdfs:range xsd:double ;
+    rdfs:subPropertyOf :TwinShipDataProperties .
 
 :twFCVoltageInVolts a owl:DatatypeProperty ;
     rdfs:label "FC voltage in volts" ;
@@ -1855,6 +1921,24 @@
 :twFCFrequencyInHz a owl:DatatypeProperty ;
     rdfs:label "FC frequency in Hz" ;
     rdfs:comment "Frequency converter output frequency in hertz." ;
+    rdfs:range xsd:double ;
+    rdfs:subPropertyOf :TwinShipDataProperties .
+
+:twFCPowerInMW a owl:DatatypeProperty ;
+    rdfs:label "FC power in MW" ;
+    rdfs:comment "Rated power of the frequency converter in megawatts." ;
+    rdfs:range xsd:double ;
+    rdfs:subPropertyOf :TwinShipDataProperties .
+
+:twEMVoltageInVolts a owl:DatatypeProperty ;
+    rdfs:label "EM voltage in volts" ;
+    rdfs:comment "Electric motor supply voltage in volts." ;
+    rdfs:range xsd:double ;
+    rdfs:subPropertyOf :TwinShipDataProperties .
+
+:twEMFrequencyInHz a owl:DatatypeProperty ;
+    rdfs:label "EM frequency in Hz" ;
+    rdfs:comment "Electric motor supply frequency in hertz." ;
     rdfs:range xsd:double ;
     rdfs:subPropertyOf :TwinShipDataProperties .
 
@@ -1906,10 +1990,11 @@
     rdfs:range xsd:double ;
     rdfs:subPropertyOf :TwinShipDataProperties .
 
-:twOSPPowerInKWh a owl:DatatypeProperty ;
-    rdfs:label "OSP power in KWh" ;
-    rdfs:comment "On Shore Power capacity in kilowatt-hours." ;
-    rdfs:subPropertyOf :twPowerMaxInKW .
+:twOSPPowerInKW a owl:DatatypeProperty ;
+    rdfs:label "OSP power in kW" ;
+    rdfs:comment "Rated power of the on-shore power connection in kilowatts." ;
+    rdfs:range xsd:double ;
+    rdfs:subPropertyOf :TwinShipDataProperties .
 
 :twOSPTimeInHours a owl:DatatypeProperty ;
     rdfs:label "OSP time in hours" ;
@@ -1917,19 +2002,22 @@
     rdfs:range xsd:double ;
     rdfs:subPropertyOf :TwinShipDataProperties .
 
-:twAMMCELLPowerCapacityInKWh a owl:DatatypeProperty ;
-    rdfs:label "AMMCELL power capacity in KWh" ;
-    rdfs:comment "Ammonia fuel cell power capacity in kilowatt-hours." ;
-    rdfs:subPropertyOf :twPowerMaxInKW .
+:twAMMCELLPowerInKW a owl:DatatypeProperty ;
+    rdfs:label "AMMCELL power in kW" ;
+    rdfs:comment "Rated power of the ammonia fuel cell in kilowatts." ;
+    rdfs:range xsd:double ;
+    rdfs:subPropertyOf :TwinShipDataProperties .
 
 :twAUXLDShipServicesPowerInKW a owl:DatatypeProperty ;
     rdfs:label "AUXLD ship services power in kW" ;
     rdfs:comment "Auxiliary load ship services power demand in kilowatts." ;
+    rdfs:range xsd:double ;
     rdfs:subPropertyOf :twPowerMaxInKW .
 
 :twAUXLDHotelLoadPowerInKW a owl:DatatypeProperty ;
     rdfs:label "AUXLD hotel load power in kW" ;
     rdfs:comment "Auxiliary load hotel load power demand in kilowatts." ;
+    rdfs:range xsd:double ;
     rdfs:subPropertyOf :twPowerMaxInKW .
 
 :twSCRNOReductionEfficiency a owl:DatatypeProperty ;
@@ -1959,6 +2047,7 @@
 :twGRSPowerInKW a owl:DatatypeProperty ;
     rdfs:label "GRS power in kW" ;
     rdfs:comment "Gate Rudder System power in kilowatts." ;
+    rdfs:range xsd:double ;
     rdfs:subPropertyOf :twPowerMaxInKW .
 
 :twGRSPowerReductionEfficiencyPercentage a owl:DatatypeProperty ;
@@ -1970,6 +2059,7 @@
 :twWASPPowerInKW a owl:DatatypeProperty ;
     rdfs:label "WASP power in kW" ;
     rdfs:comment "Wind Assisted Propulsion System power in kilowatts." ;
+    rdfs:range xsd:double ;
     rdfs:subPropertyOf :twPowerMaxInKW .
 
 :twWASPPowerReductionEfficiencyPercentage a owl:DatatypeProperty ;
@@ -1981,6 +2071,7 @@
 :twALSPowerInKW a owl:DatatypeProperty ;
     rdfs:label "ALS power in kW" ;
     rdfs:comment "Air Lubrication System power in kilowatts." ;
+    rdfs:range xsd:double ;
     rdfs:subPropertyOf :twPowerMaxInKW .
 
 :twALSPowerReductionEfficiencyPercentage a owl:DatatypeProperty ;
@@ -1992,6 +2083,7 @@
 :twDWPowerInKW a owl:DatatypeProperty ;
     rdfs:label "DW power in kW" ;
     rdfs:comment "Dynamic Wing power in kilowatts." ;
+    rdfs:range xsd:double ;
     rdfs:subPropertyOf :twPowerMaxInKW .
 
 :twDWPowerReductionEfficiencyPercentage a owl:DatatypeProperty ;
@@ -2161,6 +2253,18 @@
     rdfs:comment "Bio-diesel / Bio-fuel. A renewable fuel alternative for maritime applications." ;
     :twFuelLHVKJPerKg "40000"^^xsd:double .
 
+:HFO a owl:NamedIndividual, :Fuel ;
+    rdfs:label "Heavy fuel oil" ;
+    rdfs:comment "Heavy fuel oil (HFO), a residual marine fuel." .
+
+:MDO a owl:NamedIndividual, :Fuel ;
+    rdfs:label "Marine diesel oil" ;
+    rdfs:comment "Marine diesel oil (MDO), a distillate marine fuel that may contain some residual fuel." .
+
+:MGO a owl:NamedIndividual, :Fuel ;
+    rdfs:label "Marine gas oil" ;
+    rdfs:comment "Marine gas oil (MGO), a pure distillate marine fuel." .
+
 
 # #################################################################
 # #
@@ -2323,8 +2427,8 @@
 
 :FrequencyConverterSystem rdfs:subClassOf
     [ a owl:Restriction ;
-      owl:onProperty :hasQuantityEnergy ;
-      owl:someValuesFrom :TwinShipQuantityEnergy ] ,
+      owl:onProperty :hasQuantityPower ;
+      owl:someValuesFrom :TwinShipQuantityPower ] ,
     [ a owl:Restriction ;
       owl:onProperty :hasQuantityElectricPotential ;
       owl:someValuesFrom :TwinShipQuantityElectricPotential ] ,
@@ -2334,8 +2438,8 @@
 
 :ElectricMotorSystem rdfs:subClassOf
     [ a owl:Restriction ;
-      owl:onProperty :hasQuantityEnergy ;
-      owl:someValuesFrom :TwinShipQuantityEnergy ] ,
+      owl:onProperty :hasQuantityPower ;
+      owl:someValuesFrom :TwinShipQuantityPower ] ,
     [ a owl:Restriction ;
       owl:onProperty :hasQuantityElectricPotential ;
       owl:someValuesFrom :TwinShipQuantityElectricPotential ] ,
@@ -2375,8 +2479,8 @@
 
 :FuelCellSystem rdfs:subClassOf
     [ a owl:Restriction ;
-      owl:onProperty :hasQuantityEnergy ;
-      owl:someValuesFrom :TwinShipQuantityEnergy ] .
+      owl:onProperty :hasQuantityPower ;
+      owl:someValuesFrom :TwinShipQuantityPower ] .
 
 :AUXLOAD rdfs:subClassOf
     [ a owl:Restriction ;
@@ -2385,8 +2489,8 @@
 
 :OSP rdfs:subClassOf
     [ a owl:Restriction ;
-      owl:onProperty :hasQuantityEnergy ;
-      owl:someValuesFrom :TwinShipQuantityEnergy ] ,
+      owl:onProperty :hasQuantityPower ;
+      owl:someValuesFrom :TwinShipQuantityPower ] ,
     [ a owl:Restriction ;
       owl:onProperty :hasQuantityTime ;
       owl:someValuesFrom :TwinShipQuantityTime ] .

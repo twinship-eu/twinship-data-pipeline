@@ -26,7 +26,7 @@ twsh:FuelShape a sh:NodeShape ;
         sh:message "Fuel must have a label (string or language-tagged string), at most one per language" ;
     ] ;
     sh:property [
-        sh:path tws:twFuelDensityGrav15DegCKgPerLitre ;
+        sh:path tws:twFuelDensityAt15DegCInKgPerLitre ;
         sh:maxCount 1 ;
         sh:datatype xsd:double ;
         sh:minExclusive 0 ;
