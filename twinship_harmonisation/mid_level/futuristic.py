@@ -240,7 +240,7 @@ def build_twinship_shore_power(
     id: str,
     name: str | None = None,
     types: list[str] | None = None,
-    power_kwh: float | None = None,
+    power_kw: float | None = None,
     time_hours: float | None = None,
     pms_id: str | None = None,
     vessel_id: str | None = None,
@@ -252,7 +252,7 @@ def build_twinship_shore_power(
         vessel_uri=vessel_uri,
         label=name,
         types=types,
-        power_kwh=power_kwh,
+        power_kw=power_kw,
         time_hours=time_hours,
     )
 
@@ -269,7 +269,7 @@ def build_twinship_frequency_converter(
     id: str,
     name: str | None = None,
     types: list[str] | None = None,
-    power_mwh: float | None = None,
+    power_mw: float | None = None,
     voltage_volts: float | None = None,
     frequency_hz: float | None = None,
     motor_id: str | None = None,
@@ -283,7 +283,7 @@ def build_twinship_frequency_converter(
         vessel_uri=vessel_uri,
         label=name,
         types=types,
-        power_mwh=power_mwh,
+        power_mw=power_mw,
         voltage_volts=voltage_volts,
         frequency_hz=frequency_hz,
     )
@@ -303,7 +303,7 @@ def build_twinship_electric_motor(
     id: str,
     name: str | None = None,
     types: list[str] | None = None,
-    power_mwh: float | None = None,
+    power_mw: float | None = None,
     voltage_volts: float | None = None,
     frequency_hz: float | None = None,
     fc_id: str | None = None,
@@ -317,7 +317,7 @@ def build_twinship_electric_motor(
         vessel_uri=vessel_uri,
         label=name,
         types=types,
-        power_mwh=power_mwh,
+        power_mw=power_mw,
         voltage_volts=voltage_volts,
         frequency_hz=frequency_hz,
     )
@@ -512,7 +512,7 @@ def build_twinship_ammonia_fuel_cell(
     id: str,
     name: str | None = None,
     types: list[str] | None = None,
-    power_capacity_kwh: float | None = None,
+    power_kw: float | None = None,
     pms_id: str | None = None,
     vessel_id: str | None = None,
 ) -> Graph:
@@ -523,7 +523,7 @@ def build_twinship_ammonia_fuel_cell(
         vessel_uri=vessel_uri,
         label=name,
         types=types,
-        power_capacity_kwh=power_capacity_kwh,
+        power_kw=power_kw,
     )
 
     if pms_id:

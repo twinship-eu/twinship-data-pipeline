@@ -22,8 +22,8 @@ twsh:OSPShape a sh:NodeShape ;
         sh:message "Shore power label must be a string or language-tagged string, at most one per language" ;
     ] ;
     sh:property [
-        sh:path tws:twOSPPowerInKWh ;
+        sh:path tws:twOSPPowerInKW ;
         sh:maxCount 1 ;
         sh:datatype xsd:double ;
-        sh:message "Shore power capacity must be a single number" ;
+        sh:message "Shore power rated power must be a single number" ;
     ] .

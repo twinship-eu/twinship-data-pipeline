@@ -28,6 +28,8 @@ The vessel's components, one sheet per system type:
 
 Each component sheet has a header row with the `TWINSHIP-…` column names and a row with the data type. `dagster_pipeline/futuristic_extraction.py` reads it and the shared harmonisation library turns it into RDF. The sheet layout differs from the format of other input files, which is why the futuristic vessel has its own extraction code.
 
+Four power columns are named in energy units but hold rated power and are written as such: `TWINSHIP-OSP-POWER-kWh` as `twOSPPowerInKW`, `TWINSHIP-AMMCELL-POWER-CAPACITY-kWh` as `twAMMCELLPowerInKW`, and `TWINSHIP-EM-POWER-MWh` as `twEMPowerInMW` (motor) and `twFCPowerInMW` (frequency converter). All their values are currently `-1` (unknown).
+
 ### `RoRo Futuristic Vessel Voyages.dat`
 
 A time series of crossings between Rotterdam and Immingham in 2024: 2,928 records, one every 3 hours, as whitespace-separated columns after three header lines (title, column names, a dashed line). `dagster_pipeline/assets/futuristic_voyages.py` reads it.

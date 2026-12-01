@@ -216,7 +216,7 @@ def create_twinship_shore_power(
     vessel_uri: URIRef,
     label: str | None = None,
     types: list[str] | None = None,
-    power_kwh: float | None = None,
+    power_kw: float | None = None,
     time_hours: float | None = None,
 ) -> tuple[URIRef, Graph]:
     """Create TwinShip RDF triples for an on-shore power connection."""
@@ -228,7 +228,7 @@ def create_twinship_shore_power(
     if label:
         g.add((uri, RDFS.label, Literal(label)))
 
-    add_optional_double(g, uri, TWINSHIP.twOSPPowerInKWh, power_kwh)
+    add_optional_double(g, uri, TWINSHIP.twOSPPowerInKW, power_kw)
     add_optional_double(g, uri, TWINSHIP.twOSPTimeInHours, time_hours)
 
     return uri, g
@@ -240,7 +240,7 @@ def create_twinship_frequency_converter(
     vessel_uri: URIRef,
     label: str | None = None,
     types: list[str] | None = None,
-    power_mwh: float | None = None,
+    power_mw: float | None = None,
     voltage_volts: float | None = None,
     frequency_hz: float | None = None,
 ) -> tuple[URIRef, Graph]:
@@ -253,7 +253,7 @@ def create_twinship_frequency_converter(
     if label:
         g.add((uri, RDFS.label, Literal(label)))
 
-    add_optional_double(g, uri, TWINSHIP.twEMPowerInMWh, power_mwh)
+    add_optional_double(g, uri, TWINSHIP.twFCPowerInMW, power_mw)
     add_optional_double(g, uri, TWINSHIP.twFCVoltageInVolts, voltage_volts)
     add_optional_double(g, uri, TWINSHIP.twFCFrequencyInHz, frequency_hz)
 
@@ -266,7 +266,7 @@ def create_twinship_electric_motor(
     vessel_uri: URIRef,
     label: str | None = None,
     types: list[str] | None = None,
-    power_mwh: float | None = None,
+    power_mw: float | None = None,
     voltage_volts: float | None = None,
     frequency_hz: float | None = None,
 ) -> tuple[URIRef, Graph]:
@@ -279,9 +279,9 @@ def create_twinship_electric_motor(
     if label:
         g.add((uri, RDFS.label, Literal(label)))
 
-    add_optional_double(g, uri, TWINSHIP.twEMPowerInMWh, power_mwh)
-    add_optional_double(g, uri, TWINSHIP.twFCVoltageInVolts, voltage_volts)
-    add_optional_double(g, uri, TWINSHIP.twFCFrequencyInHz, frequency_hz)
+    add_optional_double(g, uri, TWINSHIP.twEMPowerInMW, power_mw)
+    add_optional_double(g, uri, TWINSHIP.twEMVoltageInVolts, voltage_volts)
+    add_optional_double(g, uri, TWINSHIP.twEMFrequencyInHz, frequency_hz)
 
     return uri, g
 
@@ -453,7 +453,7 @@ def create_twinship_ammonia_fuel_cell(
     vessel_uri: URIRef,
     label: str | None = None,
     types: list[str] | None = None,
-    power_capacity_kwh: float | None = None,
+    power_kw: float | None = None,
 ) -> tuple[URIRef, Graph]:
     """Create TwinShip RDF triples for an ammonia fuel cell."""
     g = Graph()
@@ -464,7 +464,7 @@ def create_twinship_ammonia_fuel_cell(
     if label:
         g.add((uri, RDFS.label, Literal(label)))
 
-    add_optional_double(g, uri, TWINSHIP.twAMMCELLPowerCapacityInKWh, power_capacity_kwh)
+    add_optional_double(g, uri, TWINSHIP.twAMMCELLPowerInKW, power_kw)
     # Fuel cell consumes ammonia
     g.add((uri, TWINSHIP.consume, TWINSHIP.AMM))
 

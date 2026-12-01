@@ -22,7 +22,7 @@ twsh:PropellerShape a sh:NodeShape ;
         sh:message "Propeller label must be a string or language-tagged string, at most one per language" ;
     ] ;
     sh:property [
-        sh:path tws:twPropellerDiameterMm ;
+        sh:path tws:twPropellerDiameterInMm ;
         sh:maxCount 1 ;
         sh:datatype xsd:double ;
         sh:message "Propeller diameter must be a single number" ;
@@ -59,7 +59,7 @@ twsh:PropellerShape a sh:NodeShape ;
         sh:message "Hub ratio must be a single number" ;
     ] ;
     sh:property [
-        sh:path tws:twPropellerSkewAngleDegree ;
+        sh:path tws:twPropellerSkewAngleInDegrees ;
         sh:maxCount 1 ;
         sh:datatype xsd:double ;
         sh:message "Skew angle must be a single number" ;
@@ -71,7 +71,7 @@ twsh:PropellerShape a sh:NodeShape ;
         sh:message "Propeller efficiency must be a single number" ;
     ] ;
     sh:property [
-        sh:path tws:twRudderAngleDegree ;
+        sh:path tws:twRudderAngleInDegrees ;
         sh:maxCount 1 ;
         sh:datatype xsd:double ;
         sh:message "Rudder angle must be a single number" ;

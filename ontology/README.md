@@ -80,7 +80,7 @@ build/                          # Auto-generated build artifacts (gitignored)
    - Transmission: `GearboxSystem`, `DirectDrive`, `Reduction`, `TISO`
    - Power: `ShaftGeneratorSystem`, `RGShaftGenerator`, `PTO`
    - Equipment: `Maneuvering`, `EmergencyEquipment`
-   - Fuel: `Fuel` class + named individuals `:AMM` (Ammonia), `:BF` (Bio-fuel)
+   - Fuel: `Fuel` class + named individuals `:AMM` (Ammonia), `:BF` (Bio-fuel), `:HFO` (Heavy fuel oil), `:MDO` (Marine diesel oil), `:MGO` (Marine gas oil)
    - 130+ engine and vessel properties
    - Imports: `twinship-base`
 
@@ -260,7 +260,7 @@ All data properties use the **`tw` prefix** (two-character lowercase abbreviatio
 | Property | Range | Notes |
 |---|---|---|
 | `:twBoilerPowerMaxInKW` | `xsd:double` | Unit suffix `InKW` |
-| `:twVoyageDurationHours` | `xsd:decimal` | Unit embedded in name |
+| `:twVoyageDurationInHours` | `xsd:decimal` | Unit suffix `InHours` |
 | `:twWindSpeedInKnots` | `xsd:decimal` | Unit suffix `InKnots` |
 | `:twVoyageIdentifier` | `xsd:string` | No unit suffix (string identifier) |
 | `:twVoyageEstimatedStartTime` | `xsd:dateTime` | No unit suffix (temporal) |
@@ -273,7 +273,7 @@ All data properties use the **`tw` prefix** (two-character lowercase abbreviatio
 
 **`rdfs:label`** for data properties must be a sentence-case descriptive name (first letter capitalised, no namespace prefix), matching the established pattern in `vessel.ttl`:
 ```turtle
-:twVoyageDurationHours  rdfs:label "Voyage duration hours" .
+:twVoyageDurationInHours  rdfs:label "Voyage duration in hours" .
 :twWindSpeedInKnots     rdfs:label "Wind speed in knots"@en .
 ```
 
@@ -341,7 +341,7 @@ https://twin-ship.eu/twinship/qudt-vocabulary
 https://twin-ship.eu/twinship/core
 ```
 
-Version IRIs append `/<semver>`, e.g., `https://twin-ship.eu/twinship/base/0.1.3`.
+Version IRIs append `/<semver>`, e.g., `https://twin-ship.eu/twinship/base/0.2.0`.
 
 ## Upper Ontology (TOP)
 
@@ -398,9 +398,9 @@ The `modules/` directory contains five fully implemented modules. To add a new m
 
 ## Version Information
 
-- **Version**: 0.1.3
+- **Version**: 0.2.0
 - **Created**: 2025-01-21
-- **Last Updated**: 2026-11-23
+- **Last Updated**: 2026-12-01
 
 ## Usage Examples
 
