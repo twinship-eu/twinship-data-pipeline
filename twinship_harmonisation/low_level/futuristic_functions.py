@@ -228,7 +228,7 @@ def create_twinship_shore_power(
     if label:
         g.add((uri, RDFS.label, Literal(label)))
 
-    add_optional_double(g, uri, TWINSHIP.twOSPPowerInKWh, power_kwh)
+    add_optional_double(g, uri, TWINSHIP.twOSPPowerInKW, power_kwh)
     add_optional_double(g, uri, TWINSHIP.twOSPTimeInHours, time_hours)
 
     return uri, g
@@ -253,7 +253,7 @@ def create_twinship_frequency_converter(
     if label:
         g.add((uri, RDFS.label, Literal(label)))
 
-    add_optional_double(g, uri, TWINSHIP.twEMPowerInMWh, power_mwh)
+    add_optional_double(g, uri, TWINSHIP.twFCPowerInMW, power_mwh)
     add_optional_double(g, uri, TWINSHIP.twFCVoltageInVolts, voltage_volts)
     add_optional_double(g, uri, TWINSHIP.twFCFrequencyInHz, frequency_hz)
 
@@ -279,9 +279,9 @@ def create_twinship_electric_motor(
     if label:
         g.add((uri, RDFS.label, Literal(label)))
 
-    add_optional_double(g, uri, TWINSHIP.twEMPowerInMWh, power_mwh)
-    add_optional_double(g, uri, TWINSHIP.twFCVoltageInVolts, voltage_volts)
-    add_optional_double(g, uri, TWINSHIP.twFCFrequencyInHz, frequency_hz)
+    add_optional_double(g, uri, TWINSHIP.twEMPowerInMW, power_mwh)
+    add_optional_double(g, uri, TWINSHIP.twEMVoltageInVolts, voltage_volts)
+    add_optional_double(g, uri, TWINSHIP.twEMFrequencyInHz, frequency_hz)
 
     return uri, g
 
@@ -464,7 +464,7 @@ def create_twinship_ammonia_fuel_cell(
     if label:
         g.add((uri, RDFS.label, Literal(label)))
 
-    add_optional_double(g, uri, TWINSHIP.twAMMCELLPowerCapacityInKWh, power_capacity_kwh)
+    add_optional_double(g, uri, TWINSHIP.twAMMCELLPowerInKW, power_capacity_kwh)
     # Fuel cell consumes ammonia
     g.add((uri, TWINSHIP.consume, TWINSHIP.AMM))
 

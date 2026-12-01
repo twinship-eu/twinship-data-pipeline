@@ -51,7 +51,7 @@ def create_twinship_propeller(
         g.add((propeller_uri, RDFS.label, Literal(label)))
 
     # Data properties
-    add_optional_double(g, propeller_uri, TWINSHIP.twPropellerDiameterMm, diameter_mm)
+    add_optional_double(g, propeller_uri, TWINSHIP.twPropellerDiameterInMm, diameter_mm)
     add_optional_integer(g, propeller_uri, TWINSHIP.twPropellerBlades, blades)
     add_optional_double(
         g, propeller_uri, TWINSHIP.twPropellerPitchDiameterRatio, pitch_diameter_ratio
@@ -66,8 +66,8 @@ def create_twinship_propeller(
         expanded_area_ratio_percentage,
     )
     add_optional_double(g, propeller_uri, TWINSHIP.twPropellerHubRatio, hub_ratio)
-    add_optional_double(g, propeller_uri, TWINSHIP.twPropellerSkewAngleDegree, skew_angle_degree)
+    add_optional_double(g, propeller_uri, TWINSHIP.twPropellerSkewAngleInDegrees, skew_angle_degree)
     add_optional_double(g, propeller_uri, TWINSHIP.twPropellerEfficiency, efficiency)
-    add_optional_double(g, propeller_uri, TWINSHIP.twRudderAngleDegree, rudder_angle_degree)
+    add_optional_double(g, propeller_uri, TWINSHIP.twRudderAngleInDegrees, rudder_angle_degree)
 
     return propeller_uri, g
