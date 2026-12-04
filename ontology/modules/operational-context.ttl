@@ -19,18 +19,19 @@
     dcterms:description "Ontology module for vessel operational context: voyages, voyage legs, routes, ports, fuel-consumption observations and summaries, operational profiles, speed bins, and frequency distributions. Extends twinship-base and imports operational-modes, weather-conditions and vessel for cross-module range constraints and restrictions."@en ;
     dcterms:creator "TwinShip Project" ;
     dcterms:created "2026-05-21"^^xsd:date ;
-    dcterms:modified "2026-12-01"^^xsd:date ;
+    dcterms:modified "2026-12-04"^^xsd:date ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
     dcterms:rightsHolder "TwinShip Consortium" ;
+    dcterms:rights "Definitions quoted from the IMO Compendium on Facilitation and Electronic Business (FAL.5/Circ.56), i.e. dcterms:description values of properties with an IMO skos:notation code and dcterms:source <https://www.imo.org/>, remain © International Maritime Organization (IMO) and are not covered by CC BY 4.0."@en ;
     pav:createdOn "2026-05-21T00:00:00+00:00"^^xsd:dateTime ;
-    pav:lastUpdateOn "2026-12-01T00:00:00+00:00"^^xsd:dateTime ;
-    pav:version "0.2.0" ;
+    pav:lastUpdateOn "2026-12-04T00:00:00+00:00"^^xsd:dateTime ;
+    pav:version "0.2.1" ;
     rdfs:comment "Operational context module for TwinShip ontology. Imports twinship-base and twinship-operational-modes. The import of operational-modes enables range constraints on properties that reference OperatingState (e.g. summarisesOperatingState). No circular imports are introduced: operational-modes imports only base, and operational-context imports base + operational-modes. It also imports vessel, for restrictions that use vessel classes (VesselSystem, DraftCondition, TrimCondition, LoadingPreset); vessel imports only base." ;
     owl:imports <https://twin-ship.eu/twinship/base>,
         <https://twin-ship.eu/twinship/operational-modes>,
         <https://twin-ship.eu/twinship/weather-conditions>,
         <https://twin-ship.eu/twinship/vessel> ;
-    owl:versionIRI <https://twin-ship.eu/twinship/operational-context/0.2.0> .
+    owl:versionIRI <https://twin-ship.eu/twinship/operational-context/0.2.1> .
 
 # #################################################################
 # #
@@ -352,24 +353,40 @@
 :twVoyageEstimatedStartTime a owl:DatatypeProperty ;
     rdfs:label "Voyage estimated start time" ;
     rdfs:comment "UTC date-time at which a voyage is estimated to start (analogous to ETD, Estimated Time of Departure). Distinct from the actual start time." ;
+    skos:notation "IMO0066" ;
+    skos:altLabel "Date and time of departure - estimated" ;
+    dcterms:description "The date and time the ship is estimated to depart from a specified location, ETD." ;
+    dcterms:source <https://www.imo.org/> ;
     rdfs:range xsd:dateTime ;
     rdfs:subPropertyOf :TwinShipDataProperties .
 
 :twVoyageActualStartTime a owl:DatatypeProperty ;
     rdfs:label "Voyage actual start time" ;
     rdfs:comment "UTC date-time at which a voyage actually started (analogous to ATD, Actual Time of Departure)." ;
+    skos:notation "IMO0065" ;
+    skos:altLabel "Date and time of departure - actual" ;
+    dcterms:description "The date and time the ship departs from a specified location, ATD." ;
+    dcterms:source <https://www.imo.org/> ;
     rdfs:range xsd:dateTime ;
     rdfs:subPropertyOf :TwinShipDataProperties .
 
 :twVoyageEstimatedEndTime a owl:DatatypeProperty ;
     rdfs:label "Voyage estimated end time" ;
     rdfs:comment "UTC date-time at which a voyage is estimated to end (analogous to ETA, Estimated Time of Arrival). Distinct from the actual end time." ;
+    skos:notation "IMO0064" ;
+    skos:altLabel "Date and time of arrival - estimated" ;
+    dcterms:description "The date and time the ship is estimated to arrive at a specified location, ETA." ;
+    dcterms:source <https://www.imo.org/> ;
     rdfs:range xsd:dateTime ;
     rdfs:subPropertyOf :TwinShipDataProperties .
 
 :twVoyageActualEndTime a owl:DatatypeProperty ;
     rdfs:label "Voyage actual end time" ;
     rdfs:comment "UTC date-time at which a voyage actually ended (analogous to ATA, Actual Time of Arrival)." ;
+    skos:notation "IMO0063" ;
+    skos:altLabel "Date and time of arrival - actual" ;
+    dcterms:description "The date and time the ship arrives at a specified location, ATA." ;
+    dcterms:source <https://www.imo.org/> ;
     rdfs:range xsd:dateTime ;
     rdfs:subPropertyOf :TwinShipDataProperties .
 
@@ -388,12 +405,20 @@
 :twDeparturePortCode a owl:DatatypeProperty ;
     rdfs:label "Departure port code" ;
     rdfs:comment "UN/LOCODE or other identifier for the port of departure." ;
+    skos:notation "IMO0111" ;
+    skos:altLabel "Port of departure, coded" ;
+    dcterms:description "The code representing the port from which the ship departs." ;
+    dcterms:source <https://www.imo.org/> ;
     rdfs:range xsd:string ;
     rdfs:subPropertyOf :TwinShipDataProperties .
 
 :twArrivalPortCode a owl:DatatypeProperty ;
     rdfs:label "Arrival port code" ;
     rdfs:comment "UN/LOCODE or other identifier for the port of arrival." ;
+    skos:notation "IMO0108" ;
+    skos:altLabel "Port of arrival, coded" ;
+    dcterms:description "A code representing the port where the ship arrives." ;
+    dcterms:source <https://www.imo.org/> ;
     rdfs:range xsd:string ;
     rdfs:subPropertyOf :TwinShipDataProperties .
 

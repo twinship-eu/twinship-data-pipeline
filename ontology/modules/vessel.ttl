@@ -22,11 +22,11 @@
     dcterms:rightsHolder "TwinShip Consortium" ;
     dcterms:rights "Definitions quoted from the IMO Compendium on Facilitation and Electronic Business (FAL.5/Circ.56), i.e. dcterms:description values of properties with an IMO skos:notation code and dcterms:source <https://www.imo.org/>, remain © International Maritime Organization (IMO) and are not covered by CC BY 4.0."@en ;
     pav:createdOn "2026-02-05T00:00:00+00:00"^^xsd:dateTime ;
-    pav:lastUpdateOn "2026-12-01T00:00:00+00:00"^^xsd:dateTime ;
-    pav:version "0.2.0" ;
+    pav:lastUpdateOn "2026-12-04T00:00:00+00:00"^^xsd:dateTime ;
+    pav:version "0.2.1" ;
     rdfs:comment "Vessel module for TwinShip ontology. Combines engine and hull concepts. Defines vessel types, hull-related properties, and all engine-related classes, properties, and individuals including propulsion systems, auxiliary power generation, propellers, gearboxes, shaft generators, boilers, and fuel types. Extends twinship-base foundation classes." ;
     owl:imports <https://twin-ship.eu/twinship/base> ;
-    owl:versionIRI <https://twin-ship.eu/twinship/vessel/0.2.0> .
+    owl:versionIRI <https://twin-ship.eu/twinship/vessel/0.2.1> .
 
 # #################################################################
 # #
@@ -1477,6 +1477,10 @@
 :twFuelSulphurPercentage a owl:DatatypeProperty ;
     rdfs:label "Fuel sulphur percentage" ;
     rdfs:comment "Fuel sulphur content as a percentage." ;
+    skos:notation "IMO0660" ;
+    skos:altLabel "Fuel, sulphur content" ;
+    dcterms:description "Sulphur content in fuel, measured in percentage per millimeter (% m/m)." ;
+    dcterms:source <https://www.imo.org/> ;
     rdfs:range xsd:double ;
     rdfs:subPropertyOf :TwinShipDataProperties .
 
@@ -1545,7 +1549,7 @@
     rdfs:comment "Maximum inlet air pressure in hectopascals." ;
     skos:notation "ME_AIR_PRS" ;
     skos:altLabel "Main Engine Air Pressure" ;
-    dcterms:description "The pressure of the air supplied to the main engine for combustion or other purposes, measured at the designated point in the air system." ;
+    dcterms:description "Air pressure at the main engine's air supply, for combustion or other uses, taken at the measuring point specified for the engine's air system." ;
     dcterms:source <https://www.iso.org/> ;
     rdfs:range xsd:double ;
     rdfs:subPropertyOf :twPressureMaxInHPa .
@@ -1595,7 +1599,7 @@
     rdfs:comment "Main engine cooling water temperature in degrees Celsius." ;
     skos:notation "ME_CW_TEMP" ;
     skos:altLabel "Main Engine Cooling Water Temperature" ;
-    dcterms:description "The temperature of the cooling water circulating through the main engine, measured at the designated point in the cooling system." ;
+    dcterms:description "Temperature of the main engine's circulating cooling water, taken at the measuring point specified for the cooling circuit." ;
     dcterms:source <https://www.iso.org/> ;
     rdfs:range xsd:double ;
     rdfs:subPropertyOf :TwinShipDataProperties .
@@ -1692,10 +1696,10 @@
 
 :twScavengerAirRecTemperatureInDegC a owl:DatatypeProperty ;
     rdfs:label "Scavenger air rec temperature in degrees C" ;
-    rdfs:comment "Acavenger air receiver temperature in degrees Celsius." ;
+    rdfs:comment "Scavenger air receiver temperature in degrees Celsius." ;
     skos:notation "ME_SCAV_AIR_TEMP" ;
     skos:altLabel "Main Engine Scavenger Air Receiver Temperature" ;
-    dcterms:description "The temperature of the scavenger air in the air receiver of the main engine, measured at the designated point in the scavenger air system." ;
+    dcterms:description "Temperature of the scavenge air in the main engine's air receiver, taken at the measuring point specified for the scavenge air system." ;
     dcterms:source <https://www.iso.org/> ;
     rdfs:range xsd:double ;
     rdfs:subPropertyOf :TwinShipDataProperties .
@@ -1771,7 +1775,7 @@
     rdfs:comment "Maximum shaft power in kilowatts." ;
     skos:notation "ME_SHFT_PWR" ;
     skos:altLabel "Main Engine Shaft Power" ;
-    dcterms:description "The actual power delivered by the main engine to the propulsion shaft, measured at the output flange of the engine." ;
+    dcterms:description "Power that the main engine transmits to the propeller shaft, determined at the engine's output flange." ;
     dcterms:source <https://www.iso.org/> ;
     rdfs:range xsd:double ;
     rdfs:subPropertyOf :twPowerMaxInKW .
@@ -1787,7 +1791,7 @@
     rdfs:comment "Maximum shaft torque in kilonewton-metres." ;
     skos:notation "ME_SHFT_TOR" ;
     skos:altLabel "Main Engine Shaft Torque" ;
-    dcterms:description "The torque transmitted by the main engine to the propulsion shaft, measured at the output flange of the engine." ;
+    dcterms:description "Torque that the main engine transmits to the propeller shaft, determined at the engine's output flange." ;
     dcterms:source <https://www.iso.org/> ;
     rdfs:range xsd:double ;
     rdfs:subPropertyOf :twTorqueMaxInKnm .
@@ -2198,24 +2202,40 @@
 :twBowDraftInM a owl:DatatypeProperty ;
     rdfs:label "Bow draft in M" ;
     rdfs:comment "Observed vessel draft at the bow, in metres." ;
+    skos:notation "IMO0621" ;
+    skos:altLabel "Draught forward" ;
+    dcterms:description "The vertical distance in metres between the waterline and the bottom of the hull, with the thickness of the hull included from forward." ;
+    dcterms:source <https://www.imo.org/> ;
     rdfs:range xsd:decimal ;
     rdfs:subPropertyOf :TwinShipDataProperties .
 
 :twSternDraftInM a owl:DatatypeProperty ;
     rdfs:label "Stern draft in M" ;
     rdfs:comment "Observed vessel draft at the stern, in metres." ;
+    skos:notation "IMO0622" ;
+    skos:altLabel "Draught aft" ;
+    dcterms:description "The vertical distance in metres between the waterline and the bottom of the hull, with the thickness of the hull included from aft." ;
+    dcterms:source <https://www.imo.org/> ;
     rdfs:range xsd:decimal ;
     rdfs:subPropertyOf :TwinShipDataProperties .
 
 :twAftDraftInM a owl:DatatypeProperty ;
     rdfs:label "Aft draft in M" ;
     rdfs:comment "Observed vessel draft at the aft, in metres. Equivalent to twSternDraftInM; use both for compatibility with different dataset conventions." ;
+    skos:notation "IMO0622" ;
+    skos:altLabel "Draught aft" ;
+    dcterms:description "The vertical distance in metres between the waterline and the bottom of the hull, with the thickness of the hull included from aft." ;
+    dcterms:source <https://www.imo.org/> ;
     rdfs:range xsd:decimal ;
     rdfs:subPropertyOf :TwinShipDataProperties .
 
 :twForeDraftInM a owl:DatatypeProperty ;
     rdfs:label "Fore draft in M" ;
     rdfs:comment "Observed vessel draft at the fore, in metres. Equivalent to twBowDraftInM; use both for compatibility with different dataset conventions." ;
+    skos:notation "IMO0621" ;
+    skos:altLabel "Draught forward" ;
+    dcterms:description "The vertical distance in metres between the waterline and the bottom of the hull, with the thickness of the hull included from forward." ;
+    dcterms:source <https://www.imo.org/> ;
     rdfs:range xsd:decimal ;
     rdfs:subPropertyOf :TwinShipDataProperties .
 
