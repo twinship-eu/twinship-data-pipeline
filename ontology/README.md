@@ -287,7 +287,7 @@ Data property names should ideally be traceable to a recognised maritime standar
 |---|---|---|
 | `skos:notation` | Standard's identifier code | `"IMO0670"`, `"ME_AIR_PRS"` |
 | `skos:altLabel` | Standard's name for the concept | `"Fuel consumed, by Main Engine"` |
-| `dcterms:description` | Standard's definition text | (verbatim from the standard) |
+| `dcterms:description` | The standard's definition | IMO: verbatim; ISO: in our own words |
 | `dcterms:source` | Source URI | `<https://www.imo.org/>` or `<https://www.iso.org/>` |
 
 **IMO example** (`dcterms:source <https://www.imo.org/>`):
@@ -303,14 +303,14 @@ Data property names should ideally be traceable to a recognised maritime standar
     rdfs:subPropertyOf :TwinShipDataProperties .
 ```
 
-**ISO example** (`dcterms:source <https://www.iso.org/>`):
+**ISO example** (`dcterms:source <https://www.iso.org/>`). ISO text may not be released under CC BY 4.0, so for ISO `dcterms:description` holds the definition in our own words, not the verbatim text; ISO is cited in general because its standards are not openly accessible:
 ```turtle
 :twInletAirPressureMaxInHPa a owl:DatatypeProperty ;
     rdfs:label "Inlet air pressure max in hPa" ;
     rdfs:comment "Maximum inlet air pressure in hectopascals." ;
     skos:notation "ME_AIR_PRS" ;
     skos:altLabel "Main Engine Air Pressure" ;
-    dcterms:description "The pressure of the air supplied to the main engine for combustion or other purposes, measured at the designated point in the air system." ;
+    dcterms:description "Air pressure at the main engine's air supply, for combustion or other uses, taken at the measuring point specified for the engine's air system." ;
     dcterms:source <https://www.iso.org/> ;
     rdfs:subPropertyOf :twPressureMaxInHPa .
 ```
@@ -341,7 +341,7 @@ https://twin-ship.eu/twinship/qudt-vocabulary
 https://twin-ship.eu/twinship/core
 ```
 
-Version IRIs append `/<semver>`, e.g., `https://twin-ship.eu/twinship/base/0.2.0`.
+Version IRIs append `/<semver>`, e.g., `https://twin-ship.eu/twinship/base/0.2.1`.
 
 ## Upper Ontology (TOP)
 
@@ -398,9 +398,9 @@ The `modules/` directory contains five fully implemented modules. To add a new m
 
 ## Version Information
 
-- **Version**: 0.2.0
+- **Version**: 0.2.1
 - **Created**: 2025-01-21
-- **Last Updated**: 2026-12-01
+- **Last Updated**: 2026-12-04
 
 ## Usage Examples
 

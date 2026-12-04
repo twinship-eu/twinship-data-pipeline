@@ -21,8 +21,8 @@
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
     dcterms:rightsHolder "TwinShip Consortium" ;
     pav:createdOn "2025-01-21T00:00:00+00:00"^^xsd:dateTime ;
-    pav:lastUpdateOn "2026-12-01T00:00:00+00:00"^^xsd:dateTime ;
-    pav:version "0.2.0" ;
+    pav:lastUpdateOn "2026-12-04T00:00:00+00:00"^^xsd:dateTime ;
+    pav:version "0.2.1" ;
     rdfs:comment """Base/foundation ontology for TwinShip. Defines core classes, properties, and patterns that all TwinShip modules extend. This includes the base TwinShip physical object class, property hierarchies, and fundamental object properties. Domain-specific classes are defined in separate modules (vessel, weather-conditions).
 
 Modeling Approach - Restriction-Based Design:
@@ -53,7 +53,7 @@ The visualization version is regenerated whenever the source ontology changes, e
         <http://qudt.org/vocab/unit/>,
         <http://rds.posccaesar.org/ontology/lis14/ont/core/1.0>,
         <https://twin-ship.eu/twinship/qudt-vocabulary> ;
-    owl:versionIRI <https://twin-ship.eu/twinship/base/0.2.0> .
+    owl:versionIRI <https://twin-ship.eu/twinship/base/0.2.1> .
 
 # #################################################################
 # #
