@@ -87,6 +87,8 @@ def test_build_fuel_consumption():
 
     assert (engine_uri, TWINSHIP.consume, TWINSHIP.HFO) in g
     assert (engine_uri, TWINSHIP.consume, TWINSHIP.MGO) in g
+    # The fuels' types and labels come from the ontology, not the pipeline
+    assert len(g) == 2
 
 
 def test_harmonise_twinship_vessel():

@@ -1,6 +1,7 @@
 @prefix : <https://twin-ship.eu/twinship#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix pav: <http://purl.org/pav/> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
@@ -18,6 +19,9 @@
     rdfs:label "TwinShip QUDT Quantity Vocabulary" ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
     dcterms:rightsHolder "TwinShip Consortium" ;
+    pav:createdOn "2026-06-18T00:00:00+00:00"^^xsd:dateTime ;
+    pav:lastUpdateOn "2026-12-04T00:00:00+00:00"^^xsd:dateTime ;
+    pav:version "0.2.1" ;
     rdfs:comment """QUDT quantity and unit family classes for the TwinShip ontology.
 
 Modeling approach (Nexus advanced pattern):
@@ -42,7 +46,7 @@ Coexistence with XSD data properties:
     owl:imports <http://qudt.org/schema/qudt/>,
         <http://qudt.org/vocab/quantitykind/>,
         <http://qudt.org/vocab/unit/> ;
-    owl:versionIRI <https://twin-ship.eu/twinship/qudt-vocabulary/0.2.0> .
+    owl:versionIRI <https://twin-ship.eu/twinship/qudt-vocabulary/0.2.1> .
 
 
 # #################################################################

@@ -6,21 +6,22 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix ido: <http://rds.posccaesar.org/ontology/lis14/rdl/> .
-@prefix mcro: <http://purl.obolibrary.org/obo/mcro.owl#> .
 @prefix pav: <http://purl.org/pav/> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 
 <https://twin-ship.eu/twinship/statistics> a owl:Ontology ;
     rdfs:label "TwinShip Statistics Module" ;
-    owl:versionIRI <https://twin-ship.eu/twinship/statistics/0.2.0> ;
+    owl:versionIRI <https://twin-ship.eu/twinship/statistics/0.2.1> ;
     dcterms:title "TwinShip Statistics Module"@en ;
     dcterms:description "This module defines TwinShip-native estimation, prediction, and statistical model concepts for vessel operational analysis. The module does not import VesselAI or DUL. "@en ;
     dcterms:creator "TwinShip Project" ;
     dcterms:created "2026-06-22"^^xsd:date ;
-    dcterms:modified "2026-12-01"^^xsd:date ;
+    dcterms:modified "2026-12-04"^^xsd:date ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
     dcterms:rightsHolder "TwinShip Consortium" ;
-    owl:versionInfo "0.2.0" ;
+    pav:createdOn "2026-06-22T00:00:00+00:00"^^xsd:dateTime ;
+    pav:lastUpdateOn "2026-12-04T00:00:00+00:00"^^xsd:dateTime ;
+    pav:version "0.2.1" ;
     owl:imports <https://twin-ship.eu/twinship/base>,
         <https://twin-ship.eu/twinship/operational-modes>,
         <https://twin-ship.eu/twinship/operational-context>,

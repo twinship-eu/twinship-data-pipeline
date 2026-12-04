@@ -1,7 +1,6 @@
 """Low-level functions for creating fuel-related TwinShip RDF triples."""
 
-from rdflib import Graph, Literal, URIRef
-from rdflib.namespace import RDF, RDFS
+from rdflib import Graph, URIRef
 
 from twinship_harmonisation.constants import TWINSHIP
 
@@ -37,7 +36,8 @@ def build_twinship_fuel_consumption(
         fuels: List of fuel type codes.
 
     Returns:
-        Graph containing fuel consumption triples.
+        Graph containing only the consume triples; the fuel individuals are
+        declared in the ontology, so their type and label are not repeated.
     """
     g = Graph()
     if not fuels:
@@ -46,8 +46,7 @@ def build_twinship_fuel_consumption(
     for fuel_type in fuels:
         fuel_uri = get_twinship_fuel_uri(fuel_type)
         if fuel_uri:
-            g.add((fuel_uri, RDF.type, TWINSHIP.Fuel))
-            g.add((fuel_uri, RDFS.label, Literal(fuel_type)))
+            # The fuel individuals, with their types and labels, come from the ontology
             g.add((subject_uri, TWINSHIP.consume, fuel_uri))
 
     return g
