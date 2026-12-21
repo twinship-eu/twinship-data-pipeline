@@ -1,0 +1,11 @@
+# Files copied from the development standard (development-standard 0.1.0-draft, 2026-12-21).
+# Don't edit them here: change the standard first, copy the new version, then update
+# this lock with the test's --update option. The agent file is hashed without its
+# model and effort lines, which are this repository's review tier.
+c8f408f7ee12988ef626a201406ba099a2a9c5b008c52819daabf14cf6638fa7  .claude/agents/pr-reviewer.md
+bbcd2b812a5520bfaa8184b5f93362bab9c62371ebd4c4e41c44c60b90dd635b  .claude/hooks/commit-guard.sh
+8fe3d1be844df0d1bd0a98aa9f93b13875b5585705f50fa91175a2244e629aba  .claude/hooks/readonly-bash.sh
+9a684d7fdfd985d1cce040138af9fbe646a73a0cbc499f58017a648299ea4646  tests/test_commit_guard.py
+9d884d185cca4332dfd669bbbc528a61e43aab26400ca54f3dec71860579ebf2  tests/test_commit_guard.sh
+1fa88d529b098f18bbf0094850ce9d7c3094ce7c62d83047ca3cdb4e93b40e95  tests/test_review_hook.py
+7b90249d5d759ef96623c10dde41240b19a6900f086d23f3369b6c7cdcd956a5  tests/test_standard_lock.py

@@ -24,3 +24,4 @@ LICENSES/*
 tests/test_commit_guard.*
 tests/test_review_hook.py
 data/*
+tests/test_standard_lock.py

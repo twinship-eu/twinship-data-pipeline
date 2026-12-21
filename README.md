@@ -185,7 +185,9 @@ Run the fast checks always, and the others for what you changed, before opening 
 | Licensing, new files or folders | `uvx --from 'reuse[charset-normalizer]' reuse lint` (not in CI) |
 | The ontology copy (`ontology/`, `shacl/twinship/`) | `scripts/sync_ontology.sh <tag>`, then `uv run pytest tests/test_ontology_copy.py` and a run of the futuristic vessel through SHACL |
 | Assets, harmonisation, `shacl/pipeline/` | `uv run pytest`; with Docker, a run of the stack for the futuristic vessel (`docker compose up -d --build`) |
-| The reviewer agent, its hook or the commit guard (`.claude/`) | `uv run pytest tests/test_review_hook.py tests/test_commit_guard.py` (part of `pytest`; they need `jq`) |
+| The reviewer agent, its hook or the commit guard (`.claude/`) | `uv run pytest tests/test_review_hook.py tests/test_commit_guard.py tests/test_standard_lock.py` (part of `pytest`; the first two need `jq`) |
+
+**The standard lock.** The files in `.claude/standard.lock` (the reviewer agent, the hooks and their tests) are copies of the development standard, and `tests/test_standard_lock.py` (part of `pytest`) fails if one changes. Change the standard first, copy the new version, then run `python3 tests/test_standard_lock.py --update` in the same pull request.
 
 ### Commits by agents
 
