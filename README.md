@@ -187,11 +187,11 @@ Run the fast checks always, and the others for what you changed, before opening 
 | Assets, harmonisation, `shacl/pipeline/` | `uv run pytest`; with Docker, a run of the stack for the futuristic vessel (`docker compose up -d --build`) |
 | The reviewer agent, its hook or the commit guard (`.claude/`) | `uv run pytest tests/test_review_hook.py tests/test_commit_guard.py tests/test_standard_lock.py` (part of `pytest`; the first two need `jq`) |
 
-**The standard lock.** The files in `.claude/standard.lock` (the reviewer agent, the hooks and their tests) are copies of the development standard, and `tests/test_standard_lock.py` (part of `pytest`) fails if one changes. Change the standard first, copy the new version, then run `python3 tests/test_standard_lock.py --update` in the same pull request.
+**The standard lock.** The files in `.claude/standard.lock` (the reviewer agent, the hooks and their tests) are copies of the development standard, which the maintainer keeps, and `tests/test_standard_lock.py` (part of `pytest`) fails if one changes. Report an error in them to the maintainer, who changes the standard first, copy the new version, then run `python3 tests/test_standard_lock.py --update` in the same pull request.
 
 ### Commits by agents
 
-Commits are authored by the person running the session; the agent is a co-author in the trailer. On a work branch an agent may make a small, plain `git commit` without asking, under the conditions in `CLAUDE.md` (*Rules*); a hook (`.claude/hooks/commit-guard.sh`) checks the mechanical ones (everything staged, no ignored file, no protected path, no deletion) and leaves the rest to a person; its refusal on `develop` and `main` is best effort. Push and merge always need a person's approval.
+Commits are authored by the person running the session; the agent is a co-author in the trailer. On a work branch an agent may make a small, plain `git commit` without asking, under the conditions in `CLAUDE.md` (*Rules*); a hook (`.claude/hooks/commit-guard.sh`) checks the mechanical ones (everything staged, no ignored file, no protected path, no deletion) and asks a person in a confirmation prompt about any other commit; on `develop` and `main` it denies a plain `git commit` and asks about any other command that contains one (best effort, as it reads the command's text). Push and merge always need a person's approval.
 
 ### Review
 
