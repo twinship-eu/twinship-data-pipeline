@@ -56,7 +56,7 @@ jobs:
       # A documentation-only pull request: the hook tests only.
       - name: Fast tests
         if: steps.scope.outputs.heavy == 'false'
-        run: uv run pytest tests/test_review_hook.py tests/test_commit_guard.py
+        run: uv run pytest tests/test_review_hook.py tests/test_commit_guard.py tests/test_standard_lock.py
 
       - name: Run tests
         if: steps.scope.outputs.heavy == 'true'
